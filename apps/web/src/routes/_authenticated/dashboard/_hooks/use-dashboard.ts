@@ -1,73 +1,70 @@
-import { HEALTH_STATUS } from "@app/schemas";
-import { APP_VERSION } from "@app/version";
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { DASHBOARD_MESSAGE } from "@app/messages";
+import type { TOpportunityType } from "@app/schemas";
+import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { match } from "ts-pattern";
+import { useSession } from "#/libs/auth/use-session.ts";
 import { orpc } from "#/libs/orpc/client.ts";
-import { suspenseQueryOptionsFor } from "#/libs/orpc/procedure-query.ts";
-import type { TClientOutputs } from "#/libs/orpc/types.ts";
-import {
-	HEALTH_VIEW_STATUS,
-	type THealthViewStatus,
-} from "#/routes/health/_constants/status.ts";
+import type { TClientErrors, TClientOutputs } from "#/libs/orpc/types.ts";
 
-type TActivityOut = TClientOutputs["activity"];
+type TOut = TClientOutputs;
+type TErr = TClientErrors;
 
+const RECENT_MATCHES_PAGE_SIZE = 5;
 const COUNT_ONLY = { page: 1, pageSize: 1 } as const;
-const RECENT_FIVE = { page: 1, pageSize: 5 } as const;
 
-export type TDashboardHealth = {
-	status: THealthViewStatus;
-	webVersion: string;
-	apiVersion: string | null;
+export type TProfileQuery = UseQueryResult<
+	TOut["profile"]["get"],
+	TErr["profile"]["get"]
+>;
+export type TMatchListQuery = UseQueryResult<
+	TOut["match"]["list"],
+	TErr["match"]["list"]
+>;
+export type TMatchSummaryQuery = UseQueryResult<
+	TOut["match"]["summary"],
+	TErr["match"]["summary"]
+>;
+export type TSavedListQuery = UseQueryResult<
+	TOut["opportunity"]["saved"]["list"],
+	TErr["opportunity"]["saved"]["list"]
+>;
+export type TSavedSearchesQuery = UseQueryResult<
+	TOut["opportunity"]["searches"]["list"],
+	TErr["opportunity"]["searches"]["list"]
+>;
+export type TPreferencesQuery = UseQueryResult<
+	TOut["notification"]["preferences"],
+	TErr["notification"]["preferences"]
+>;
+
+export const useDashboardGreeting = (): string => {
+	const name = useSession()?.user.name.trim() ?? "";
+	return match(name)
+		.with("", (): string => DASHBOARD_MESSAGE.GREETING)
+		.otherwise(
+			(present): string =>
+				`${DASHBOARD_MESSAGE.GREETING}${DASHBOARD_MESSAGE.GREETING_SEPARATOR}${present}`,
+		);
 };
 
-export const useDashboardUsers = (): { total: number } => {
-	const { data } = useSuspenseQuery(
-		suspenseQueryOptionsFor(orpc.user.list, COUNT_ONLY),
+export const useCareerProfile = (): TProfileQuery =>
+	useQuery(orpc.profile.get.queryOptions());
+
+export const useRecentMatches = (type: TOpportunityType): TMatchListQuery =>
+	useQuery(
+		orpc.match.list.queryOptions({
+			input: { type, page: 1, pageSize: RECENT_MATCHES_PAGE_SIZE },
+		}),
 	);
-	return { total: data.total };
-};
 
-export const useDashboardRoles = (): { total: number } => {
-	const { data } = useSuspenseQuery(
-		suspenseQueryOptionsFor(orpc.role.list, undefined),
-	);
-	return { total: data.items.length };
-};
+export const useMatchSummary = (): TMatchSummaryQuery =>
+	useQuery(orpc.match.summary.queryOptions());
 
-export const useDashboardNotes = (): { total: number } => {
-	const { data } = useSuspenseQuery(
-		suspenseQueryOptionsFor(orpc.note.list, COUNT_ONLY),
-	);
-	return { total: data.total };
-};
+export const useSavedOpportunityCount = (): TSavedListQuery =>
+	useQuery(orpc.opportunity.saved.list.queryOptions({ input: COUNT_ONLY }));
 
-export const useDashboardActivity = (): TActivityOut["list"] => {
-	const { data } = useSuspenseQuery(
-		suspenseQueryOptionsFor(orpc.activity.list, RECENT_FIVE),
-	);
-	return data;
-};
+export const useSavedSearches = (): TSavedSearchesQuery =>
+	useQuery(orpc.opportunity.searches.list.queryOptions());
 
-export const useDashboardHealth = (): TDashboardHealth => {
-	const query = useQuery(
-		orpc.health.check.queryOptions({ queryKey: orpc.health.check.key() }),
-	);
-
-	const status = match(query)
-		.with(
-			{ isPending: true },
-			(): THealthViewStatus => HEALTH_VIEW_STATUS.CHECKING,
-		)
-		.with(
-			{ data: { status: HEALTH_STATUS.OK } },
-			(): THealthViewStatus => HEALTH_VIEW_STATUS.OK,
-		)
-		.otherwise((): THealthViewStatus => HEALTH_VIEW_STATUS.DEGRADED);
-
-	return {
-		status,
-		webVersion: APP_VERSION,
-		apiVersion: query.data?.version ?? null,
-	};
-};
+export const useNotificationPreferences = (): TPreferencesQuery =>
+	useQuery(orpc.notification.preferences.queryOptions());

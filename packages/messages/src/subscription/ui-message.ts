@@ -1,3 +1,53 @@
+import { BILLING_CHECKOUT_MESSAGE } from "./ui-checkout-message.ts";
+import { BILLING_ENTITLEMENT_MESSAGE } from "./ui-entitlement-message.ts";
+
 export const BILLING_UI_MESSAGE = {
 	TITLE: "Subscription and billing",
+	DESCRIPTION: "See your plan, compare plans, start a trial or upgrade.",
+	CURRENT_PLAN: "Current plan",
+	STATUS: "Status",
+	PERIOD_END: "Current period ends",
+	TRIAL_END: "Trial ends",
+	NOT_SET: "Not set",
+	CANCEL_NOTICE: "Your subscription is canceled and ends on",
+	CANCEL_NOTICE_UNDATED:
+		"Your subscription is canceled and ends with the current period.",
+	ENTITLEMENTS: "What your plan includes",
+	COMPARE_PLANS: "Compare plans",
+	CURRENT_PLAN_MARK: "Your current plan",
+	NO_PLANS: "No plans are available right now. Check back later.",
+	PRICE_FREE: "Free",
+	TRIAL_OFFER_SUFFIX: "-day free trial",
+	DAY_LEFT: "day left",
+	DAYS_LEFT: "days left",
+	START_TRIAL: "Start free trial",
+	UPGRADE: "Upgrade",
+	CANCEL: "Cancel subscription",
+	RESUME: "Resume subscription",
+	CANCEL_CONFIRM_TITLE: "Cancel your subscription?",
+	CANCEL_CONFIRM_DESCRIPTION:
+		"You keep your current plan until the end of the period. After that you move to the free plan.",
+	CANCEL_CONFIRM: "Cancel subscription",
+	TRIAL_STARTED: "Your free trial has started.",
+	CANCELED: "Your subscription will end with the current period.",
+	RESUMED: "Your subscription has been resumed.",
+	CHECKOUT_REDIRECT: "Opening checkout.",
+	LOAD_ERROR: "This section could not be loaded.",
+	RETRY: "Try again",
+	ACTION_SEPARATOR: ": ",
+	STATUS_FREE: "Free",
+	STATUS_LABEL: {
+		trialing: "Free trial",
+		active: "Active",
+		past_due: "Payment overdue",
+		canceled: "Canceled",
+		expired: "Expired",
+	},
+	INTERVAL_LABEL: {
+		none: "",
+		month: "per month",
+		year: "per year",
+	},
+	ENTITLEMENT: BILLING_ENTITLEMENT_MESSAGE,
+	CHECKOUT: BILLING_CHECKOUT_MESSAGE,
 } as const;
