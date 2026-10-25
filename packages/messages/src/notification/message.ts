@@ -1,3 +1,20 @@
 export const NOTIFICATION_MESSAGE = {
 	TITLE: "Alerts",
+	TIMEZONE_INVALID: "Choose a valid time zone.",
+	INSTANT_NOT_ALLOWED: "Instant alerts are not included in your plan.",
+	NOT_FOUND: "Notification not found.",
+	RETRY_CONFLICT: "Only failed notifications can be retried.",
+	SEND_FAILED: "The email could not be sent.",
+	REASON: {
+		skills: "Skills",
+		keywords: "Keywords",
+		title: "Title",
+		category: "Category",
+		industry: "Industry",
+		seniority: "Seniority",
+		remote: "Work arrangement",
+		location: "Location",
+		compensation: "Compensation",
+		freshness: "Recently posted",
+	},
 } as const;

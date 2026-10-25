@@ -25,6 +25,19 @@ export const SOURCE_LIMIT = {
 	FAILURE_THRESHOLD_MAX: 20,
 } as const;
 
+export const SOURCE_CONFIG_FIELD = {
+	ENABLED: "enabled",
+	INTERVAL_MINUTES: "intervalMinutes",
+	MAX_PAGES: "maxPages",
+	MAX_RECORDS: "maxRecords",
+	CONCURRENCY: "concurrency",
+	RATE_LIMIT_PER_MINUTE: "rateLimitPerMinute",
+	TIMEOUT_MS: "timeoutMs",
+	FAILURE_THRESHOLD: "failureThreshold",
+} as const;
+export type TSourceConfigField =
+	(typeof SOURCE_CONFIG_FIELD)[keyof typeof SOURCE_CONFIG_FIELD];
+
 export const sourceIdSchema = z
 	.string()
 	.min(1)

@@ -66,6 +66,7 @@ export const ENTRYPOINT: readonly string[] = ["main.ts", "worker/run.ts"];
 export const COMPOSITION_ROOT: readonly string[] = [
 	"bootstrap/compose.ts",
 	"bootstrap/router.ts",
+	"bootstrap/catalogs.ts",
 ];
 
 export const MODULE_SURFACE = "index.ts";

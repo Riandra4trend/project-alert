@@ -9,6 +9,7 @@ export type TMailMessage = {
 	subject: string;
 	text: string;
 	html: string;
+	headers?: Readonly<Record<string, string>>;
 };
 
 export type TMailer = {
@@ -36,6 +37,8 @@ export const mailerCreate = (options: TMailerOptions): TMailer => {
 			subject: message.subject,
 			text: message.text,
 			html: message.html,
+			headers:
+				message.headers === undefined ? undefined : { ...message.headers },
 		});
 	};
 

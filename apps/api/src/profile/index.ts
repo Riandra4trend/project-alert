@@ -1,7 +1,7 @@
-import { Layer } from "effect";
+import { careerProfileRepoLayer } from "#/profile/infrastructure/career-profile-repository.ts";
 import { profileRouterBuild } from "#/profile/presentation/profile-router.ts";
 
-const profileLayer = Layer.empty;
+const profileLayer = careerProfileRepoLayer;
 
 export const profileModule: {
 	layer: typeof profileLayer;

@@ -1,0 +1,121 @@
+{
+	"status": "success",
+	"request_id": "fixture",
+	"result": {
+		"projects": [
+			{
+				"id": 40785546,
+				"owner_id": null,
+				"title": "Design a Islamic Children’s Magazine",
+				"status": "active",
+				"seo_url": "magazine-design/Design-Islamic-Children-Magazine",
+				"currency": {
+					"id": 11,
+					"code": "INR",
+					"sign": "₹",
+					"name": "Indian Rupee",
+					"exchange_rate": 0.010532,
+					"country": "IN",
+					"is_external": false,
+					"is_escrowcom_supported": false
+				},
+				"description": "Summary\nProject Description\n\nWe are looking for a creative and experienced Magazine Designer / Editorial Designer to design a beautiful, engaging, and visually attractive children's storytelling magazine.\n\ngoal is to create a magazine that makes children excited to read, explore, and learn through storytelling.\n\nThe magazine will feature educational stories, interesting layouts, beautiful illustra",
+				"jobs": [
+					{
+						"id": 57,
+						"name": "Photoshop",
+						"category": {
+							"id": 3,
+							"name": "Design, Media & Architecture"
+						},
+						"seo_url": "photoshop",
+						"local": false
+					},
+					{
+						"id": 70,
+						"name": "Illustrator",
+						"category": {
+							"id": 3,
+							"name": "Design, Media & Architecture"
+						},
+						"seo_url": "illustrator",
+						"local": false
+					},
+					{
+						"id": 170,
+						"name": "Illustration",
+						"category": {
+							"id": 3,
+							"name": "Design, Media & Architecture"
+						},
+						"seo_url": "illustration",
+						"local": false
+					},
+					{
+						"id": 1013,
+						"name": "Adobe Illustrator",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "adobe_illustrator",
+						"local": false
+					},
+					{
+						"id": 2605,
+						"name": "Magazine Design",
+						"category": {
+							"id": 3,
+							"name": "Design, Media & Architecture"
+						},
+						"seo_url": "magazine_design",
+						"local": false
+					},
+					{
+						"id": 2606,
+						"name": "Editorial Design",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "editorial_design",
+						"local": false
+					}
+				],
+				"preview_description": "Summary\nProject Description\n\nWe are looking for a creative and experienced Magazine Designer / Edito",
+				"deleted": false,
+				"nonpublic": false,
+				"type": "fixed",
+				"bidperiod": 7,
+				"budget": {
+					"minimum": 1500.0,
+					"maximum": 12500.0,
+					"name": null,
+					"project_type": null,
+					"currency_id": null
+				},
+				"hourly_project_info": null,
+				"bid_stats": {
+					"bid_count": 2,
+					"bid_avg": 2250.0,
+					"min_amount": null,
+					"max_amount": null,
+					"min_period": null,
+					"max_period": null,
+					"bidder_count_per_country": null,
+					"min_review_count": null,
+					"max_review_count": null
+				},
+				"time_submitted": 1792908768,
+				"time_updated": 1792908768,
+				"submitdate": 1792908768,
+				"language": "en",
+				"local": false,
+				"frontend_project_status": "open"
+			}
+		],
+		"total_count": 4,
+		"users": null,
+		"selected_bids": null
+	}
+}

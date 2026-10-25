@@ -1,0 +1,28 @@
+{
+	"apiVersion": "2.2.19",
+	"jobCount": 1,
+	"nextCursor": null,
+	"hasMore": false,
+	"success": true,
+	"jobs": [
+		{
+			"id": 156846,
+			"url": "https://jobicy.com/jobs/156846-senior-data-scientist-9",
+			"jobSlug": "156846-senior-data-scientist-9",
+			"jobTitle": "Senior Data Scientist",
+			"companyName": "Monzo",
+			"companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/5b4c0ec3-221.jpg",
+			"jobIndustry": ["Data Science & Analytics"],
+			"jobType": ["Part-Time"],
+			"jobGeo": "UK",
+			"jobLevel": "Senior",
+			"jobExcerpt": "We’re on a mission to make money work for everyone. We’re waving goodbye to the complicated and confusing ways of traditional banking. After starting as a prepaid card, our product offering has grown a lot in the last 10 years in the UK. As well as personal and business bank accounts, we offer joint&hellip;",
+			"jobDescription": "<p><strong><em> We’re on a mission to make money work for everyone.</em></strong></p>\n<p>We’re waving goodbye to the complicated and confusing ways of traditional banking.</p>",
+			"pubDate": "2026-10-24T17:15:49+00:00",
+			"salaryMin": 80000,
+			"salaryMax": 95000,
+			"salaryCurrency": "GBP",
+			"salaryPeriod": "yearly"
+		}
+	]
+}

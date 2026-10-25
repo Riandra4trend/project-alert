@@ -5,10 +5,7 @@ import type {
 } from "@app/schemas";
 import type { Effect } from "effect";
 import type { TOpportunityDraft } from "#/opportunity/index.ts";
-import type {
-	EAdapterParse,
-	EFetch,
-} from "#/source/domain/source-errors.ts";
+import type { EAdapterParse, EFetch } from "#/source/domain/source-errors.ts";
 
 export const SOURCE_CREDENTIAL = {
 	FREELANCER_ACCESS_TOKEN: "FREELANCER_ACCESS_TOKEN",

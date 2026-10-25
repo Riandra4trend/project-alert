@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
+import { A } from "@mobily/ts-belt";
 import { Effect, Exit, type Context } from "effect";
 import { match, P } from "ts-pattern";
 import type { TDb } from "#/platform/db/client.ts";
@@ -12,9 +13,17 @@ type TRollback = {
 	readonly exit: unknown;
 };
 
-const transactionStorage = new AsyncLocalStorage<TDb>();
+export type TAfterCommitTask = () => Promise<void>;
 
-export const dbActive = (db: TDb): TDb => transactionStorage.getStore() ?? db;
+type TTransactionScope = {
+	readonly tx: TDb;
+	readonly afterCommit: TAfterCommitTask[];
+};
+
+const transactionStorage = new AsyncLocalStorage<TTransactionScope>();
+
+export const dbActive = (db: TDb): TDb =>
+	transactionStorage.getStore()?.tx ?? db;
 
 export const dbActiveProxy = (db: TDb): TDb =>
 	new Proxy(db, {
@@ -38,23 +47,38 @@ const isRollback = (cause: unknown): cause is TRollback =>
 	cause !== null &&
 	(cause as TRollback).tag === ROLLBACK_TAG;
 
+const afterCommitRun = (tasks: readonly TAfterCommitTask[]): Promise<void> =>
+	A.reduce(
+		tasks,
+		Promise.resolve(),
+		(previous, task): Promise<void> =>
+			previous.then(() => task().catch((): void => undefined)),
+	);
+
 const transactionRun = async <A, E, R>(
 	db: TDb,
 	services: Context.Context<R>,
 	effect: Effect.Effect<A, E, R>,
 ): Promise<Exit.Exit<A, E>> => {
-	try {
-		return await db.transaction(async (tx): Promise<Exit.Exit<A, E>> => {
-			const exit = await transactionStorage.run(tx as TDb, () =>
-				Effect.runPromiseExitWith(services)(effect),
-			);
+	const afterCommit: TAfterCommitTask[] = [];
 
-			return match(Exit.isFailure(exit))
-				.with(true, (): Exit.Exit<A, E> => {
-					throw rollbackOf(exit);
-				})
-				.otherwise((): Exit.Exit<A, E> => exit);
-		});
+	try {
+		const committed = await db.transaction(
+			async (tx): Promise<Exit.Exit<A, E>> => {
+				const exit = await transactionStorage.run(
+					{ tx: tx as TDb, afterCommit },
+					() => Effect.runPromiseExitWith(services)(effect),
+				);
+
+				return match(Exit.isFailure(exit))
+					.with(true, (): Exit.Exit<A, E> => {
+						throw rollbackOf(exit);
+					})
+					.otherwise((): Exit.Exit<A, E> => exit);
+			},
+		);
+		await afterCommitRun(afterCommit);
+		return committed;
 	} catch (cause) {
 		return match(cause)
 			.when(
@@ -86,3 +110,11 @@ export const isInTransaction = (): boolean =>
 	match(transactionStorage.getStore())
 		.with(P.nullish, (): boolean => false)
 		.otherwise((): boolean => true);
+
+export const afterCommitDefer = (task: TAfterCommitTask): boolean =>
+	match(transactionStorage.getStore())
+		.with(P.nullish, (): boolean => false)
+		.otherwise((scope): boolean => {
+			scope.afterCommit.push(task);
+			return true;
+		});

@@ -32,10 +32,10 @@ services-logs: ## Tail the docker service logs
 	$(COMPOSE) logs -f
 
 dev: services ## Start the services, then print the next steps
-	@echo "Services up. Run 'make api' and 'make web' in separate terminals."
+	@echo "Services up. Run 'make api', 'make worker' and 'make web' in separate terminals."
 
-up: services ## Start the services, the api and the web together
-	moon run api:dev web:dev
+up: services ## Start the services, the api, the worker and the web together
+	moon run api:dev api:worker web:dev
 
 api: ## Run the api on :3001
 	moon run api:dev

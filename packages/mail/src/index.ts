@@ -7,3 +7,6 @@ export * from "./mail-messages.ts";
 export * from "./mailer.ts";
 export * from "./password-reset-mail.ts";
 export * from "./mail-send.ts";
+export * from "./opportunity-mail-item.ts";
+export * from "./opportunity-alert-mail.ts";
+export * from "./opportunity-digest-mail.ts";

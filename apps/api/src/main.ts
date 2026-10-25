@@ -6,6 +6,7 @@ import { Hono } from "hono";
 import { match, P } from "ts-pattern";
 import { cors } from "hono/cors";
 import { requestId } from "hono/request-id";
+import { catalogsEnsure } from "#/bootstrap/catalogs.ts";
 import { runtime } from "#/bootstrap/compose.ts";
 import { tracing } from "#/bootstrap/tracing.ts";
 import {
@@ -22,6 +23,8 @@ import { logger } from "#/platform/observability/logger.ts";
 import { metrics } from "#/platform/observability/metrics.ts";
 import { authMount } from "#/auth/presentation/mount-auth.ts";
 import { healthModule, healthMount } from "#/health/index.ts";
+import { notificationModule } from "#/notification/index.ts";
+import { subscriptionModule } from "#/subscription/index.ts";
 import { bodyLimitMount } from "#/platform/http/mount-body-limit.ts";
 import { secureHeadersMount } from "#/platform/http/mount-secure-headers.ts";
 import { orpcMount } from "#/platform/http/mount-orpc.ts";
@@ -45,6 +48,12 @@ const { auth } = await runtime.runPromise(
 
 const { client: cacheClient } = await runtime.runPromise(
 	CacheService.use((service) => Effect.succeed(service)),
+);
+
+await runtime.runPromise(catalogsEnsure()).then(
+	(report): void => logger.info(report, "catalogs ensured"),
+	(cause: unknown): void =>
+		logger.error({ err: cause }, "catalogs ensure failed"),
 );
 
 const router = routerBuild();
@@ -135,6 +144,8 @@ metricsMount(app, {
 });
 rateLimitMount(app, cacheClient);
 authMount(app, auth);
+subscriptionModule.webhookMount(app, { runtime });
+notificationModule.unsubscribeMount(app, { runtime });
 orpcMount({
 	app,
 	router,

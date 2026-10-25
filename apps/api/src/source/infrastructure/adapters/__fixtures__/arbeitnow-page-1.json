@@ -1,0 +1,54 @@
+{
+	"data": [
+		{
+			"slug": "engineering-manager-hamburg-316393",
+			"company_name": "Sunday Gmbh",
+			"title": "Engineering Manager",
+			"description": "<p style=\"min-height:1.5em\">Sunday creates pocket-sized friends for the mass market. We turn idle moments into meaningful connections for millions of users worldwide.</p><p style=\"min-height:1.5em\">Sunday focuses on the psychology of care, companionship, and empathy. We build accessible worlds where players don't just solve puzzles, they rescue friends. By combining mass-market accessibility with deep emotional hooks, we are defining the next era of digital entertainment.</p>",
+			"remote": false,
+			"url": "https://www.arbeitnow.com/jobs/companies/sunday-gmbh/engineering-manager-hamburg-316393",
+			"tags": ["Sunday"],
+			"job_types": ["Full Time"],
+			"location": "Hamburg",
+			"created_at": 1792899612
+		},
+		{
+			"slug": "full-stack-engineer-ai-authoring-platform-berlin-234521",
+			"company_name": "Tracium GmbH",
+			"title": "Full-Stack Engineer \u2014 AI Authoring Platform",
+			"description": "<h3>About Tracium</h3><p>https://www.linkedin.com/company/tracium/</p><p>Tracium builds AI-assisted technical documentation software for teams working with complex manuals and engineering information. Our platform combines document intelligence with S1000D authoring, initially serving maritime use cases.</p><p>We want technical authors to spend less time managing document complexity and more time producing accurate, useful information.</p>",
+			"remote": true,
+			"url": "https://www.arbeitnow.com/jobs/companies/tracium-gmbh/full-stack-engineer-ai-authoring-platform-berlin-234521",
+			"tags": ["Remote", "Web Development"],
+			"job_types": [
+				"Freelancer / indepedent contractor",
+				"freelance",
+				"professional / experienced"
+			],
+			"location": "Berlin",
+			"created_at": 1792850446
+		},
+		{
+			"slug": "intern-working-student-influencer-performance-marketing-dutch-market-munchen-385099",
+			"company_name": "everdrop GmbH",
+			"title": "Intern/ Working Student Influencer & Performance Marketing – Dutch Market (m/f/d)",
+			"description": "<h3 style=\"text-align:center;\"><strong><span style=\"color:#31859B\">THE JOB</span></strong></h3><p style=\"min-height: 1.7em;\"></p><p><span style=\"color:#121317\">Als </span><strong><span style=\"color:#121317\">Intern / Working Student Influencer &amp; Performance Marketing</span></strong><span style=\"color:#121317\"> ondersteun je ons team bij zowel het opbouwen van sterke influencer-relaties als het optimaliseren van onze paid social-campagnes. Je krijgt veel verantwoordelijkheid en de ruimte om direct bij te dragen aan ons succes in Nederland.</span></p>",
+			"remote": false,
+			"url": "https://www.arbeitnow.com/jobs/companies/everdrop-gmbh/intern-working-student-influencer-performance-marketing-dutch-market-munchen-385099",
+			"tags": ["Marketing/Communication"],
+			"job_types": ["Student college", "internship"],
+			"location": "München, Bayern, Germany",
+			"created_at": 1792899065
+		}
+	],
+	"links": {
+		"first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+		"last": null,
+		"prev": null,
+		"next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+	},
+	"meta": {
+		"current_page": 1,
+		"per_page": 300
+	}
+}

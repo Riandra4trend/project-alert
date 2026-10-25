@@ -4,7 +4,8 @@ import { A } from "@mobily/ts-belt";
 import { eq } from "drizzle-orm";
 import { Effect } from "effect";
 import { match, P } from "ts-pattern";
-import { runtime } from "#/bootstrap/compose.ts";
+import { catalogsEnsure } from "#/bootstrap/catalogs.ts";
+import { runtime, type TAppRuntimeServices } from "#/bootstrap/compose.ts";
 import {
 	AuthService,
 	type TAuthServiceId,
@@ -14,6 +15,7 @@ import { DbService, type TDbServiceId } from "#/platform/db/db-service.ts";
 import { user } from "#/platform/db/tables/auth.ts";
 import { note } from "#/platform/db/tables/note.ts";
 import { logger } from "#/platform/observability/logger.ts";
+import { demoSubscriberSeed } from "#/scripts/seed-demo-subscriber.ts";
 import { seedPlanFor, type TSeedPlan } from "#/scripts/seed-plan.ts";
 
 const EXIT_OK = 0;
@@ -33,6 +35,7 @@ const adminUserFor = (password: string): TUserCreateInput => ({
 
 const CREDENTIAL_PROVIDER_ID = "credential";
 const SEED_PROVISIONING_METHOD = "seed";
+const DEMO_SUBSCRIBER_EMAIL = "viewer@test.app";
 
 const demoUsersFor = (password: string): readonly TUserCreateInput[] => [
 	{ name: "Member", email: "member@test.app", password, role: ROLE.MEMBER },
@@ -82,7 +85,19 @@ const demoSeed = (
 	Effect.gen(function* () {
 		const { db } = yield* DbService;
 
-		yield* Effect.forEach(demoUsersFor(password), userEnsure);
+		const seeded = yield* Effect.forEach(demoUsersFor(password), (seedUser) =>
+			userEnsure(seedUser).pipe(
+				Effect.map((id): readonly [string, string] => [seedUser.email, id]),
+			),
+		);
+		const subscriberId = A.find(
+			seeded,
+			([email]) => email === DEMO_SUBSCRIBER_EMAIL,
+		)?.[1];
+
+		yield* match(subscriberId)
+			.with(P.nullish, () => Effect.void)
+			.otherwise((id) => demoSubscriberSeed(id));
 		yield* Effect.promise(() =>
 			db.insert(note).values({ ...WELCOME_NOTE, authorId: adminId }),
 		);
@@ -90,11 +105,12 @@ const demoSeed = (
 
 const seedRun = (
 	plan: TSeedPlan,
-): Effect.Effect<void, never, TDbServiceId | TAuthServiceId> =>
+): Effect.Effect<void, never, TAppRuntimeServices> =>
 	Effect.gen(function* () {
 		const admin = adminUserFor(plan.password);
 		const adminId = yield* userEnsure(admin);
-
+		const catalogs = yield* catalogsEnsure().pipe(Effect.orDie);
+		logger.info(catalogs, "catalogs ensured");
 		yield* match(plan.demoData)
 			.with(true, () => demoSeed(adminId, plan.password))
 			.otherwise(() => Effect.void);

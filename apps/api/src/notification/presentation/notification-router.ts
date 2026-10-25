@@ -1,21 +1,73 @@
-import { ORPCError } from "@orpc/server";
-import { implementer } from "#/platform/orpc/implementer.ts";
-
-const NOT_IMPLEMENTED = "NOT_IMPLEMENTED";
-
-const notImplemented = (): never => {
-	throw new ORPCError(NOT_IMPLEMENTED);
-};
+import { PERMISSION } from "@app/permissions";
+import { notificationAdminRetry } from "#/notification/application/notification-admin-retry.ts";
+import {
+	notificationPreferences,
+	notificationPreferencesUpdate,
+} from "#/notification/application/notification-preferences.ts";
+import {
+	notificationAdminList,
+	notificationAdminStats,
+	notificationHistory,
+} from "#/notification/application/notification-queries.ts";
+import { notificationUnsubscribe } from "#/notification/application/notification-unsubscribe.ts";
+import {
+	implementer,
+	permissionGuarded,
+	sessionGuarded,
+} from "#/platform/orpc/implementer.ts";
+import {
+	effectRun,
+	effectRunTransactional,
+} from "#/platform/orpc/run-effect.ts";
 
 const notificationRouter = implementer.notification.router({
-	preferences: implementer.notification.preferences.handler(notImplemented),
-	updatePreferences:
-		implementer.notification.updatePreferences.handler(notImplemented),
-	history: implementer.notification.history.handler(notImplemented),
-	unsubscribe: implementer.notification.unsubscribe.handler(notImplemented),
-	adminList: implementer.notification.adminList.handler(notImplemented),
-	adminRetry: implementer.notification.adminRetry.handler(notImplemented),
-	adminStats: implementer.notification.adminStats.handler(notImplemented),
+	preferences: sessionGuarded.notification.preferences.handler(({ context }) =>
+		effectRunTransactional(
+			context.runtime,
+			notificationPreferences(context.session.user.id),
+		),
+	),
+
+	updatePreferences: sessionGuarded.notification.updatePreferences.handler(
+		({ input, context }) =>
+			effectRunTransactional(
+				context.runtime,
+				notificationPreferencesUpdate(context.session.user.id, input),
+			),
+	),
+
+	history: sessionGuarded.notification.history.handler(({ input, context }) =>
+		effectRun(
+			context.runtime,
+			notificationHistory(context.session.user.id, input),
+		),
+	),
+
+	unsubscribe: implementer.notification.unsubscribe.handler(
+		({ input, context }) =>
+			effectRunTransactional(context.runtime, notificationUnsubscribe(input)),
+	),
+
+	adminList: permissionGuarded(
+		PERMISSION.NOTIFICATION_READ,
+	).notification.adminList.handler(({ input, context }) =>
+		effectRun(context.runtime, notificationAdminList(input)),
+	),
+
+	adminRetry: permissionGuarded(
+		PERMISSION.NOTIFICATION_RETRY,
+	).notification.adminRetry.handler(({ input, context }) =>
+		effectRunTransactional(
+			context.runtime,
+			notificationAdminRetry(input, context.session.user.id, new Date()),
+		),
+	),
+
+	adminStats: permissionGuarded(
+		PERMISSION.NOTIFICATION_READ,
+	).notification.adminStats.handler(({ context }) =>
+		effectRun(context.runtime, notificationAdminStats(new Date())),
+	),
 });
 
 export type TNotificationRouter = typeof notificationRouter;

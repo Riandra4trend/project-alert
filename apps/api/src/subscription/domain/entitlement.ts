@@ -1,7 +1,4 @@
-import type {
-	TEntitlements,
-	TSubscriptionStatus,
-} from "@app/schemas";
+import type { TEntitlements, TSubscriptionStatus } from "@app/schemas";
 import { Context, type Effect } from "effect";
 import type { EDatabase } from "#/shared/errors.ts";
 import { REPO_TAG } from "#/shared/repo-tags.ts";

@@ -17,7 +17,12 @@ import { userContract } from "./user.ts";
 export { API_BASE_PATH, apiPathOf } from "./api-paths.ts";
 export { HTTP_METHOD, type THttpMethod } from "./http-methods.ts";
 export { ROUTE_PATH, type TRoutePath } from "./route-paths.ts";
-export { WEB_BASE_PATH, webPathOf } from "./web-paths.ts";
+export {
+	WEB_BASE_PATH,
+	WEB_QUERY,
+	WEB_ROUTE,
+	webPathOf,
+} from "./web-paths.ts";
 
 export const appContract = {
 	health: healthContract,

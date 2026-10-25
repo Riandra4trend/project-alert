@@ -52,8 +52,36 @@ const { routerBuild } = await import("#/bootstrap/router.ts");
 const PUBLIC_PROCEDURES: readonly string[] = [
 	"health.check",
 	"newsletter.subscribe",
+	"opportunity.list",
+	"opportunity.get",
+	"opportunity.facets",
+	"source.publicList",
+	"subscription.plans",
+	"notification.unsubscribe",
 ];
-const SESSION_ONLY_PROCEDURES: readonly string[] = ["me.get"];
+const SESSION_ONLY_PROCEDURES: readonly string[] = [
+	"me.get",
+	"opportunity.saved.list",
+	"opportunity.saved.add",
+	"opportunity.saved.remove",
+	"opportunity.searches.list",
+	"opportunity.searches.create",
+	"opportunity.searches.remove",
+	"profile.get",
+	"profile.update",
+	"subscription.me",
+	"subscription.startTrial",
+	"subscription.checkout",
+	"subscription.completeCheckout",
+	"subscription.cancel",
+	"subscription.resume",
+	"match.list",
+	"match.summary",
+	"match.feedback",
+	"notification.preferences",
+	"notification.updatePreferences",
+	"notification.history",
+];
 
 const SESSION: TSession = {
 	user: { id: "u1", email: "a@b.test", name: "A", role: "viewer" },

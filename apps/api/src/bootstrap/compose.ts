@@ -10,6 +10,7 @@ import { opportunityModule } from "#/opportunity/index.ts";
 import { cacheServiceLayer } from "#/platform/cache/redis.ts";
 import { dbServiceLayer } from "#/platform/db/db-service.ts";
 import { mailServiceLayer } from "#/platform/mail/mailer.ts";
+import { effectLoggerLayer } from "#/platform/observability/effect-logger.ts";
 import { jobQueueServiceLayer } from "#/platform/queue/job-queue.ts";
 import { queueServiceLayer } from "#/platform/queue/rabbitmq.ts";
 import { storageServiceLayer } from "#/platform/storage/storage-service.ts";
@@ -25,6 +26,7 @@ const platformBaseLayer = Layer.mergeAll(
 	queueServiceLayer,
 	mailServiceLayer,
 	storageServiceLayer,
+	effectLoggerLayer,
 );
 
 const platformLayer = jobQueueServiceLayer.pipe(
