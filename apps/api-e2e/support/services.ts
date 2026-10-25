@@ -4,7 +4,7 @@ const FALLBACK = {
 	REDIS: "redis://localhost:6379",
 	RABBITMQ: "amqp://app:app@localhost:5672",
 	STORAGE_ENDPOINT: "http://localhost:9100",
-	STORAGE_BUCKET: "standard",
+	STORAGE_BUCKET: "project-alert",
 	STORAGE_ACCESS_KEY_ID: "app",
 	STORAGE_SECRET_ACCESS_KEY: "appsecret",
 } as const;
