@@ -8,6 +8,10 @@ import {
 	UPLOAD_ROUTE,
 } from "#/platform/http/route-paths.ts";
 
+const LISTING_RPC_PATH = "/rpc/opportunity/list";
+const DETAIL_REST_PATH =
+	"/api/opportunities/0f8fad5b-d9cb-469f-a165-70867728950e";
+
 const ENV_PATH = "#/platform/config/env.ts";
 const MAX = 1;
 const WINDOW_SECONDS = 60;
@@ -83,6 +87,15 @@ describe("rateLimitMount", () => {
 		);
 		expect(await statusOf(app, UPLOAD_ROUTE.NOTE_ATTACHMENT_RPC)).toBe(
 			HTTP_STATUS.OK,
+		);
+	});
+
+	it("limits the public discovery endpoints over REST and RPC as one budget", async (): Promise<void> => {
+		const app = await appBuild();
+
+		expect(await statusOf(app, LISTING_RPC_PATH)).toBe(HTTP_STATUS.OK);
+		expect(await statusOf(app, DETAIL_REST_PATH)).toBe(
+			HTTP_STATUS.TOO_MANY_REQUESTS,
 		);
 	});
 });

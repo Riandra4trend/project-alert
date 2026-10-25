@@ -20,3 +20,21 @@ export const NEWSLETTER_SUBSCRIBE_ROUTE = {
 	RPC: `${RPC_PREFIX}${NEWSLETTER_SUBSCRIBE_PROCEDURE}`,
 	OPENAPI: apiPathOf(ROUTE_PATH.NEWSLETTER_SUBSCRIPTIONS),
 } as const;
+
+const ANY_SUFFIX = "/*";
+
+export const PUBLIC_DISCOVERY_ROUTES: readonly string[] = [
+	`${RPC_PREFIX}/opportunity/list`,
+	`${RPC_PREFIX}/opportunity/get`,
+	`${RPC_PREFIX}/opportunity/facets`,
+	`${RPC_PREFIX}/source/publicList`,
+	`${RPC_PREFIX}/subscription/plans`,
+	`${RPC_PREFIX}/notification/unsubscribe`,
+	apiPathOf(ROUTE_PATH.OPPORTUNITIES),
+	`${apiPathOf(ROUTE_PATH.OPPORTUNITIES)}${ANY_SUFFIX}`,
+	apiPathOf(ROUTE_PATH.OPPORTUNITY_FACETS),
+	apiPathOf(ROUTE_PATH.SOURCES),
+	apiPathOf(ROUTE_PATH.PLANS),
+	apiPathOf(ROUTE_PATH.NOTIFICATION_UNSUBSCRIBE),
+	`${apiPathOf(ROUTE_PATH.NOTIFICATION_UNSUBSCRIBE)}${ANY_SUFFIX}`,
+];
