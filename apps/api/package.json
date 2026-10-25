@@ -37,10 +37,10 @@
 		"@app/version": "workspace:*",
 		"@hono/node-server": "^2.1.5",
 		"@mobily/ts-belt": "catalog:",
-		"@orpc/json-schema": "^1.15.7",
-		"@orpc/openapi": "^1.15.7",
-		"@orpc/server": "^1.15.7",
-		"@orpc/zod": "^1.15.7",
+		"@orpc/json-schema": "^1.16.1",
+		"@orpc/openapi": "^1.16.1",
+		"@orpc/server": "^1.16.1",
+		"@orpc/zod": "^1.16.1",
 		"amqplib": "catalog:",
 		"better-auth": "catalog:",
 		"drizzle-orm": "catalog:",
@@ -52,7 +52,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@electric-sql/pglite": "^0.5.10",
+		"@electric-sql/pglite": "^0.5.11",
 		"@types/pg": "catalog:",
 		"dotenv": "^18.0.8",
 		"drizzle-kit": "catalog:",
