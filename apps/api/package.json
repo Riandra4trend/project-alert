@@ -45,9 +45,12 @@
 		"better-auth": "catalog:",
 		"drizzle-orm": "catalog:",
 		"effect": "4.0.5",
+		"entities": "^8.1.0",
+		"fast-xml-parser": "^5.11.2",
 		"hono": "^4.13.13",
 		"ioredis": "^6.0.0",
 		"pg": "catalog:",
+		"robots-parser": "^3.0.1",
 		"ts-pattern": "catalog:",
 		"zod": "catalog:"
 	},

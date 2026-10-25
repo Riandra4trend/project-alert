@@ -49,6 +49,16 @@ export const ACTIVITY_ACTION_LABEL = {
 	[ACTIVITY_ACTION.SESSION_REVOKE]: "Sessions revoked",
 	[ACTIVITY_ACTION.NEWSLETTER_SUBSCRIBER_DELETE]:
 		"Newsletter subscriber removed",
+	[ACTIVITY_ACTION.SOURCE_UPDATE]: "Source settings changed",
+	[ACTIVITY_ACTION.SOURCE_RUN]: "Manual collection started",
+	[ACTIVITY_ACTION.OPPORTUNITY_MODERATE]: "Opportunity moderated",
+	[ACTIVITY_ACTION.NOTIFICATION_RETRY]: "Alert delivery retried",
+	[ACTIVITY_ACTION.PLAN_UPDATE]: "Plan changed",
+	[ACTIVITY_ACTION.SUBSCRIPTION_TRIAL_START]: "Trial started",
+	[ACTIVITY_ACTION.SUBSCRIPTION_ACTIVATE]: "Subscription activated",
+	[ACTIVITY_ACTION.SUBSCRIPTION_CANCEL]: "Subscription canceled",
+	[ACTIVITY_ACTION.SUBSCRIPTION_RESUME]: "Subscription resumed",
+	[ACTIVITY_ACTION.CAREER_PROFILE_UPDATE]: "Career profile updated",
 } as const satisfies Record<TActivityAction, string>;
 
 export const ACTIVITY_DETAIL_LABEL = {
@@ -64,6 +74,11 @@ export const ACTIVITY_DETAIL_LABEL = {
 	[ACTIVITY_DETAIL.FILE_NAME]: "File",
 	[ACTIVITY_DETAIL.BYTE_SIZE]: "Size",
 	[ACTIVITY_DETAIL.CHANGED_FIELDS]: "Changed",
+	[ACTIVITY_DETAIL.SOURCE_ID]: "Source",
+	[ACTIVITY_DETAIL.STATUS]: "Status",
+	[ACTIVITY_DETAIL.PREVIOUS_STATUS]: "Previous status",
+	[ACTIVITY_DETAIL.PLAN]: "Plan",
+	[ACTIVITY_DETAIL.ACTION]: "Action",
 } as const;
 
 export const ACTIVITY_ENTITY_LABEL = {
@@ -73,4 +88,10 @@ export const ACTIVITY_ENTITY_LABEL = {
 	[ACTIVITY_RESOURCE_TYPE.ROLE]: "Role",
 	[ACTIVITY_RESOURCE_TYPE.SESSION]: "Session",
 	[ACTIVITY_RESOURCE_TYPE.NEWSLETTER_SUBSCRIBER]: "Newsletter subscriber",
+	[ACTIVITY_RESOURCE_TYPE.SOURCE]: "Source",
+	[ACTIVITY_RESOURCE_TYPE.OPPORTUNITY]: "Opportunity",
+	[ACTIVITY_RESOURCE_TYPE.NOTIFICATION]: "Alert",
+	[ACTIVITY_RESOURCE_TYPE.PLAN]: "Plan",
+	[ACTIVITY_RESOURCE_TYPE.SUBSCRIPTION]: "Subscription",
+	[ACTIVITY_RESOURCE_TYPE.CAREER_PROFILE]: "Career profile",
 } as const satisfies Record<TActivityResourceType, string>;

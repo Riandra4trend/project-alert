@@ -16,6 +16,15 @@ export const PERMISSION = {
 	ACTIVITY_READ: "activity:read",
 	NEWSLETTER_READ: "newsletter:read",
 	NEWSLETTER_DELETE: "newsletter:delete",
+	SOURCE_READ: "source:read",
+	SOURCE_UPDATE: "source:update",
+	SOURCE_RUN: "source:run",
+	OPPORTUNITY_REVIEW: "opportunity:review",
+	OPPORTUNITY_MODERATE: "opportunity:moderate",
+	NOTIFICATION_READ: "notification:read",
+	NOTIFICATION_RETRY: "notification:retry",
+	SUBSCRIPTION_READ: "subscription:read",
+	PLAN_UPDATE: "plan:update",
 } as const;
 
 export type TPermission = (typeof PERMISSION)[keyof typeof PERMISSION];

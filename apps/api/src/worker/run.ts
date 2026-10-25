@@ -1,10 +1,6 @@
 import "#/bootstrap/polyfill.ts";
 
 import { connectionUrlRedact } from "@app/logger";
-import { A } from "@mobily/ts-belt";
-import { jobWorkerCreate } from "@app/queue";
-import { activityModule } from "#/activity/index.ts";
-import { noteModule, type TNoteAttachmentSweepReport } from "#/note/index.ts";
 import { Effect } from "effect";
 import { match } from "ts-pattern";
 import { runtime } from "#/bootstrap/compose.ts";
@@ -12,7 +8,6 @@ import { CacheService } from "#/platform/cache/redis.ts";
 import { env } from "#/platform/config/env.ts";
 import { logger } from "#/platform/observability/logger.ts";
 import { jobDedupeCreate } from "#/platform/queue/job-dedupe.ts";
-import { QUEUE_NAME } from "#/platform/queue/queue-names.ts";
 import {
 	QueueService,
 	queueConnectionAwait,
@@ -24,16 +19,17 @@ import {
 	shutdownOn,
 	shutdownRun,
 } from "#/platform/shutdown.ts";
-import {
-	exampleJobProcess,
-	type TExampleJobPayload,
-} from "#/worker/job-handler.ts";
+import { maintenanceJobsStart } from "#/worker/maintenance-jobs.ts";
+import { matchingJobsStart } from "#/worker/matching-jobs.ts";
+import { notificationJobsStart } from "#/worker/notification-jobs.ts";
+import { opportunityJobsStart } from "#/worker/opportunity-jobs.ts";
+import { sourceJobsStart } from "#/worker/source-jobs.ts";
+import { subscriptionJobsStart } from "#/worker/subscription-jobs.ts";
+import type { TWorkerContext } from "#/worker/worker-context.ts";
 
 const EXIT_OK = 0;
 const EXIT_FAILURE = 1;
-const PRUNE_INTERVAL_MS = 86_400_000;
-const SWEEP_INTERVAL_MS = 900_000;
-const SWEEP_BATCH = 200;
+const MS_PER_SECOND = 1_000;
 
 const queue = await runtime.runPromise(
 	QueueService.use((service) => Effect.succeed(service)),
@@ -86,68 +82,22 @@ shutdownOn(
 	},
 );
 
-await jobWorkerCreate<TExampleJobPayload>({
-	name: QUEUE_NAME.EXAMPLE,
+const context: TWorkerContext = {
 	channel: connection.channel,
-	handler: exampleJobProcess,
 	dedupe: jobDedupeCreate(client),
-	onError: (cause, message): void => {
-		logger.error(
-			{
-				err: cause,
-				queue: QUEUE_NAME.EXAMPLE,
-				messageId: message.properties.messageId,
-			},
-			"job.consume.failed",
-		);
-	},
-});
-
-logger.info({ env: env.NODE_ENV }, "worker started");
-
-const prune = async (): Promise<void> => {
-	const removed = await runtime
-		.runPromise(activityModule.prune(env.ACTIVITY_RETENTION_DAYS))
-		.catch((cause: unknown): number => {
-			logger.error({ err: cause }, "activity prune failed");
-			return 0;
-		});
-
-	logger.info(
-		{ removed, retentionDays: env.ACTIVITY_RETENTION_DAYS },
-		"activity prune finished",
-	);
+	cache: client,
+	tickMs: env.SCHEDULER_TICK_SECONDS * MS_PER_SECOND,
+	collectorConcurrency: env.COLLECTOR_CONCURRENCY,
 };
 
-await prune();
-setInterval((): void => {
-	void prune();
-}, PRUNE_INTERVAL_MS).unref();
+await subscriptionJobsStart(context);
+await sourceJobsStart(context);
+await opportunityJobsStart(context);
+await matchingJobsStart(context);
+await notificationJobsStart(context);
+await maintenanceJobsStart(context);
 
-const SWEEP_NOTHING: TNoteAttachmentSweepReport = { removed: 0, failed: [] };
-
-const sweep = async (): Promise<void> => {
-	const report = await runtime
-		.runPromise(noteModule.attachmentSweep(SWEEP_BATCH))
-		.catch((cause: unknown): TNoteAttachmentSweepReport => {
-			logger.error({ err: cause }, "attachment sweep failed");
-			return SWEEP_NOTHING;
-		});
-
-	A.forEach(report.failed, (failure): void => {
-		logger.warn(
-			{ err: failure.cause, storageKey: failure.storageKey },
-			"attachment sweep deferred a key",
-		);
-	});
-
-	logger.info(
-		{ removed: report.removed, deferred: report.failed.length },
-		"attachment sweep finished",
-	);
-};
-
-await sweep();
-setInterval((): void => {
-	void sweep();
-}, SWEEP_INTERVAL_MS).unref();
+logger.info(
+	{ env: env.NODE_ENV, schedulerEnabled: env.SCHEDULER_ENABLED },
+	"worker started",
+);

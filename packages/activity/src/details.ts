@@ -18,6 +18,11 @@ export const ACTIVITY_DETAIL = {
 	BYTE_SIZE: "byteSize",
 	TITLE: "title",
 	CHANGED_FIELDS: "changedFields",
+	SOURCE_ID: "sourceId",
+	STATUS: "status",
+	PREVIOUS_STATUS: "previousStatus",
+	PLAN: "plan",
+	ACTION: "action",
 } as const;
 
 export type TActivityDetail =
