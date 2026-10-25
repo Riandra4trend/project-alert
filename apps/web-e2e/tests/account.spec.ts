@@ -8,6 +8,34 @@ import { signOut } from "../support/sign-out.ts";
 import { confirmAction } from "../support/confirm.ts";
 
 const NEW_PASSWORD = "Member-new-password-456";
+const PASSWORD_HASH_TIMEOUT_MS = 20_000;
+
+const changePassword = async (
+	target: Page,
+	current: string,
+	next: string,
+): Promise<void> => {
+	await target
+		.getByRole("tab", { name: AUTH_MESSAGE.ACCOUNT_TAB_SECURITY })
+		.click();
+	await target
+		.getByLabel(AUTH_MESSAGE.FIELD_CURRENT_PASSWORD, { exact: true })
+		.fill(current);
+	await target
+		.getByLabel(AUTH_MESSAGE.FIELD_NEW_PASSWORD, { exact: true })
+		.fill(next);
+	await target
+		.getByLabel(AUTH_MESSAGE.FIELD_CONFIRM_PASSWORD, { exact: true })
+		.fill(next);
+	await target
+		.getByRole("button", { name: AUTH_MESSAGE.PASSWORD_UPDATE })
+		.click();
+	await confirmAction(target);
+
+	await expect(target.getByText(AUTH_MESSAGE.PASSWORD_CHANGED)).toBeVisible({
+		timeout: PASSWORD_HASH_TIMEOUT_MS,
+	});
+};
 
 test.describe.configure({ mode: "serial" });
 
@@ -33,24 +61,7 @@ test.describe("account self-service", () => {
 	});
 
 	test("changes the password", async (): Promise<void> => {
-		await page
-			.getByRole("tab", { name: AUTH_MESSAGE.ACCOUNT_TAB_SECURITY })
-			.click();
-		await page
-			.getByLabel(AUTH_MESSAGE.FIELD_CURRENT_PASSWORD, { exact: true })
-			.fill(SEED_CREDENTIALS.member.password);
-		await page
-			.getByLabel(AUTH_MESSAGE.FIELD_NEW_PASSWORD, { exact: true })
-			.fill(NEW_PASSWORD);
-		await page
-			.getByLabel(AUTH_MESSAGE.FIELD_CONFIRM_PASSWORD, { exact: true })
-			.fill(NEW_PASSWORD);
-		await page
-			.getByRole("button", { name: AUTH_MESSAGE.PASSWORD_UPDATE })
-			.click();
-		await confirmAction(page);
-
-		await expect(page.getByText(AUTH_MESSAGE.PASSWORD_CHANGED)).toBeVisible();
+		await changePassword(page, SEED_CREDENTIALS.member.password, NEW_PASSWORD);
 	});
 
 	test("rejects the old password and accepts the new one", async (): Promise<void> => {
@@ -61,5 +72,10 @@ test.describe("account self-service", () => {
 			email: SEED_CREDENTIALS.member.email,
 			password: NEW_PASSWORD,
 		});
+	});
+
+	test("changes the password back so later specs keep the seed login", async (): Promise<void> => {
+		await page.goto(webPathOf("/account"));
+		await changePassword(page, NEW_PASSWORD, SEED_CREDENTIALS.member.password);
 	});
 });
