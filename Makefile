@@ -110,3 +110,11 @@ e2e: e2e-api e2e-web ## All end-to-end tests
 
 clean: ## Clear the moon cache
 	moon clean
+
+.PHONY: registry registry-check
+
+registry: ## Build the source registry workbook from docs/source-registry/sources.json
+	python docs/source-registry/build_registry.py
+
+registry-check: ## Validate the source registry workbook
+	python docs/source-registry/check_registry.py
