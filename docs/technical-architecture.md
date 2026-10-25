@@ -4,6 +4,8 @@ Last updated: 2026-10-18 · Living version: [Project Alert PRD on Claude](https:
 
 Companion documents: [PRD](PRD.md) · [Functional Requirements](functional-requirements.md)
 
+As built: the MVP in this repository takes a smaller shape (TypeScript collection engine, API plus worker, email alerts, development billing). [as-built-architecture.md](as-built-architecture.md) records what exists and why it differs from this target design.
+
 ## 1. Technology stack at a glance
 
 Project Alert uses the owner's engineering standard for everything in TypeScript (moon, pnpm, Hono, oRPC, Effect, Drizzle, better-auth, RabbitMQ, Redis) and adds Rust for the scheduler, scraper and ingestion, the high-concurrency, I/O-heavy half of the system.
