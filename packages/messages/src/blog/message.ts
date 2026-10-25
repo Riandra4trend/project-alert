@@ -1,10 +1,10 @@
 export const BLOG_MESSAGE = {
 	NAV_BLOG: "Blog",
 	INDEX_TITLE: "Blog",
-	INDEX_EYEBROW: "Guides and documentation",
-	INDEX_HEADING: "Build on Standard",
+	INDEX_EYEBROW: "Guides",
+	INDEX_HEADING: "Finding work with Project Alert",
 	INDEX_DESCRIPTION:
-		"Guides to running, extending and deploying Standard, written against the code they describe.",
+		"How Project Alert collects, checks and matches jobs and freelance projects, and how to get more out of it.",
 	EMPTY: "No articles yet.",
 	TAGGED: "Articles tagged",
 	ALL_ARTICLES: "All articles",
@@ -12,7 +12,7 @@ export const BLOG_MESSAGE = {
 	UPDATED: "Updated",
 	TAGS: "Tags",
 	RSS: "RSS",
-	RSS_TITLE: "Standard blog",
+	RSS_TITLE: "Project Alert blog",
 } as const;
 
 export const BLOG_TAG_LABEL: Readonly<Record<string, string>> = {

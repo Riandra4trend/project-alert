@@ -1,6 +1,6 @@
 export const APP_MESSAGE = {
-	NAME: "Standard",
-	TAGLINE: "Ship the product, not the plumbing.",
+	NAME: "Project Alert",
+	TAGLINE: "Jobs and freelance projects that fit you, before they are gone.",
 	NAVIGATION: "Navigation",
 	ROOT_MISSING: "Root element not found",
 	LOADING: "Loading…",
