@@ -3,10 +3,9 @@ import { D } from "@mobily/ts-belt";
 
 export const BLOG_TAG = {
 	GETTING_STARTED: "getting-started",
-	MODULES: "modules",
-	DEPLOYMENT: "deployment",
-	TESTING: "testing",
-	OPERATIONS: "operations",
+	SOURCES: "sources",
+	MATCHING: "matching",
+	ALERTS: "alerts",
 } as const;
 
 export type TBlogTag = (typeof BLOG_TAG)[keyof typeof BLOG_TAG];

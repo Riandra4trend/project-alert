@@ -17,8 +17,7 @@ export const BLOG_MESSAGE = {
 
 export const BLOG_TAG_LABEL: Readonly<Record<string, string>> = {
 	"getting-started": "Getting started",
-	modules: "Modules",
-	deployment: "Deployment",
-	testing: "Testing",
-	operations: "Operations",
+	sources: "Sources",
+	matching: "Matching",
+	alerts: "Alerts",
 };
