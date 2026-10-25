@@ -224,6 +224,8 @@ Sign in as an admin and open Operations: the overview shows source health, oppor
 
 - Freelance coverage is thin: Freelancer.com waits for a token and a terms review, the Hacker News freelancer thread has not run since October 2025, and most freelance items are contractor listings from job boards
 - Salary written only inside a description (common on We Work Remotely) is not parsed, so it shows as not specified
+- Industry is not derived from listings yet, so the industry preference does not affect scores
+- Skills come from a dictionary, so a description that mentions a term in passing can add an unrelated skill
 - Matching is rule based; no embeddings or language models are used
 - Email is the only alert channel
 - No real payment provider is integrated
