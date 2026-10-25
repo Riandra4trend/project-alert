@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { A, D } from "@mobily/ts-belt";
 import {
 	type AnyProcedure,
@@ -18,8 +19,9 @@ const PATH_SEPARATOR = ".";
 const ENV_SEPARATOR = "=";
 const ENV_COMMENT = "#";
 const NOT_FOUND_INDEX = -1;
-const EXAMPLE_ENV_PATH = new URL("../../.env.example", import.meta.url)
-	.pathname;
+const EXAMPLE_ENV_PATH = fileURLToPath(
+	new URL("../../.env.example", import.meta.url),
+);
 
 const envEntryOf = (line: string): readonly [string, string] | undefined => {
 	const trimmed = line.trim();

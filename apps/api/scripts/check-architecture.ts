@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { A } from "@mobily/ts-belt";
 import { match } from "ts-pattern";
 import { violationsFor, type TViolation } from "./architecture-check.ts";
 
-const SRC = new URL("../src", import.meta.url).pathname;
+const SRC = fileURLToPath(new URL("../src", import.meta.url));
 const EXIT_FAILURE = 1;
 const SOURCE_EXTENSIONS: readonly string[] = [".ts", ".tsx", ".mts", ".cts"];
 
@@ -31,9 +32,14 @@ const report = (violations: readonly TViolation[]): void => {
 	);
 };
 
+const POSIX_SEPARATOR = "/";
+
+const posixPathOf = (file: string): string =>
+	relative(SRC, file).split(sep).join(POSIX_SEPARATOR);
+
 const violations = A.flat(
 	A.map(filesUnder(SRC), (file) =>
-		violationsFor(relative(SRC, file), readFileSync(file, "utf8")),
+		violationsFor(posixPathOf(file), readFileSync(file, "utf8")),
 	),
 );
 
