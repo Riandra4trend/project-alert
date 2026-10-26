@@ -131,6 +131,32 @@ Seed logins (password `Password123` outside production):
 
 Mail is caught by Mailpit at `http://localhost:8025`. On first start the worker schedules every enabled source, so the database fills within a few minutes; alerts for the demo subscriber follow.
 
+## Sample data
+
+`make demo` loads a fictional, clearly labelled dataset so every screen has something to show without waiting for collection:
+
+```sh
+make demo            # remove any previous sample data and load it again
+make demo-arrivals   # publish six fresh sample listings; with the worker running they are matched and alerted within seconds
+make demo-reset      # remove every sample record
+```
+
+- 277 listings (jobs and freelance projects) from three disabled demo sources, linking to reserved `example.com`, `example.org` and `example.net` addresses and labelled as sample data in every description. They go through the same normalization and ingest as real sources, so cross-source duplicates, quality flags, expiry and the free plan's 24 hour delay behave exactly as they do for collected data
+- A week of collection runs that leaves one demo source healthy, one degraded and one paused after repeated failures
+- Seven personas covering every subscription state, with career profiles, alert preferences, saved opportunities and saved searches; their matches come from the real matching engine, and the paying ones have a history of sent, failed, skipped and pending alerts
+
+| Account (password `Password123`, or `SEED_PASSWORD` when set) | Plan state | Use it to test |
+|---|---|---|
+| `alex.pro@demo.test` | Pro, active | Instant alerts, alert history with failures to retry, match feedback, saved searches |
+| `sam.annual@demo.test` | Pro annual, active | Freelance-only profile, weekly digest, hourly rate minimum |
+| `priya.pastdue@demo.test` | Pro, payment overdue | Access during the 3 day grace period |
+| `maya.trial@demo.test` | Pro trial, 5 days left | Daily digest during a trial |
+| `jordan.canceled@demo.test` | Pro, canceled | Access until the period ends, resuming |
+| `leo.expired@demo.test` | Expired after a trial | Back on Free, no second trial |
+| `nina.free@demo.test` | Free | The 24 hour delay, save limits, starting a trial |
+
+The reset removes only what the sample creates (users on `demo.test`, the three demo sources with their listings, billing events prefixed `demo-`), and the command refuses to run with `NODE_ENV=production`. [docs/demo-data.md](docs/demo-data.md) walks through testing every feature with it.
+
 ## Environment variables
 
 `apps/api/.env.example` lists every variable with comments; `envSchema` rejects missing or malformed values at boot. Product-specific ones:
@@ -246,4 +272,5 @@ The root `package.json` version is the single source of truth, served at `GET /a
 | [docs/source-adapters.md](docs/source-adapters.md) | Adding and verifying a source |
 | [docs/source-registry/README.md](docs/source-registry/README.md) | The source registry workbook |
 | [docs/adding-a-module.md](docs/adding-a-module.md), [docs/effect-services.md](docs/effect-services.md) | API module conventions |
+| [docs/demo-data.md](docs/demo-data.md) | Testing every feature with the sample data |
 | [docs/operations/](docs/operations/) | Deployment, backups, runbooks, alerting, logging |

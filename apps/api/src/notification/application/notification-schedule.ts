@@ -18,6 +18,7 @@ import {
 	NotificationRepo,
 	type TNotificationRepoId,
 } from "#/notification/domain/notification.ts";
+import { notificationKeyOf } from "#/notification/domain/notification-key.ts";
 import {
 	NotificationPreferenceRepo,
 	type TNotificationPreferenceRepoId,
@@ -78,7 +79,11 @@ const draftOf = (
 		kind === NOTIFICATION_KIND.INSTANT
 			? NOTIFICATION_STATUS.QUEUED
 			: NOTIFICATION_STATUS.PENDING,
-	idempotencyKey: `${alert.userId}:${alert.opportunityId}:${NOTIFICATION_CHANNEL.EMAIL}`,
+	idempotencyKey: notificationKeyOf(
+		alert.userId,
+		alert.opportunityId,
+		NOTIFICATION_CHANNEL.EMAIL,
+	),
 });
 
 export const notificationSchedule = Effect.fn("notificationSchedule")(

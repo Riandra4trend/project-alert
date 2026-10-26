@@ -1,0 +1,98 @@
+import {
+	DEMO_DUTY_GROUP,
+	type TDemoRole,
+} from "#/scripts/demo/demo-role-kit.ts";
+
+export const DEMO_TECH_ROLES: readonly TDemoRole[] = [
+	{
+		title: "Backend Engineer",
+		skills: ["TypeScript", "Node.js", "PostgreSQL", "AWS", "REST APIs"],
+		focus: "build and run the APIs behind our customer platform",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [120, 150],
+	},
+	{
+		title: "Frontend Engineer",
+		skills: ["React", "TypeScript", "CSS", "GraphQL"],
+		focus: "craft fast, accessible interfaces for our web app",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [110, 140],
+	},
+	{
+		title: "Full-Stack Developer",
+		skills: ["React", "Node.js", "PostgreSQL", "TypeScript", "Docker"],
+		focus: "ship features across the stack, from the database to the browser",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [115, 145],
+	},
+	{
+		title: "Python Developer",
+		skills: ["Python", "Django", "PostgreSQL", "Redis"],
+		focus: "extend the Django services that power our marketplace",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [105, 135],
+	},
+	{
+		title: "Go Engineer",
+		skills: ["Go", "Kubernetes", "PostgreSQL", "Microservices"],
+		focus: "build high-throughput services for real-time payments",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [125, 160],
+	},
+	{
+		title: "Mobile Engineer",
+		skills: ["React Native", "TypeScript", "iOS", "Android"],
+		focus: "build our iOS and Android apps with React Native",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [110, 145],
+	},
+	{
+		title: "QA Automation Engineer",
+		skills: ["Playwright", "Cypress", "Test automation", "TypeScript"],
+		focus: "build the automated test suites that guard every release",
+		group: DEMO_DUTY_GROUP.ENGINEERING,
+		salaryThousands: [90, 120],
+	},
+	{
+		title: "Data Engineer",
+		skills: ["Python", "Apache Airflow", "dbt", "Snowflake", "SQL"],
+		focus: "own the pipelines that feed analytics and product features",
+		group: DEMO_DUTY_GROUP.DATA,
+		salaryThousands: [115, 150],
+	},
+	{
+		title: "Data Analyst",
+		skills: ["SQL", "Tableau", "Excel", "Statistics"],
+		focus: "turn product and revenue data into decisions",
+		group: DEMO_DUTY_GROUP.DATA,
+		salaryThousands: [75, 100],
+	},
+	{
+		title: "Machine Learning Engineer",
+		skills: ["Python", "PyTorch", "MLOps", "AWS"],
+		focus: "train and deploy the models that rank and personalise content",
+		group: DEMO_DUTY_GROUP.DATA,
+		salaryThousands: [135, 175],
+	},
+	{
+		title: "DevOps Engineer",
+		skills: ["Kubernetes", "Terraform", "AWS", "CI/CD", "Docker"],
+		focus: "automate our cloud infrastructure and delivery pipelines",
+		group: DEMO_DUTY_GROUP.INFRASTRUCTURE,
+		salaryThousands: [120, 155],
+	},
+	{
+		title: "Site Reliability Engineer",
+		skills: ["Linux", "Kubernetes", "Go", "Google Cloud"],
+		focus: "keep our platform fast and available around the clock",
+		group: DEMO_DUTY_GROUP.INFRASTRUCTURE,
+		salaryThousands: [125, 160],
+	},
+	{
+		title: "Security Engineer",
+		skills: ["Cybersecurity", "Penetration testing", "AWS", "Linux"],
+		focus: "harden our products and run the security programme",
+		group: DEMO_DUTY_GROUP.INFRASTRUCTURE,
+		salaryThousands: [130, 165],
+	},
+];

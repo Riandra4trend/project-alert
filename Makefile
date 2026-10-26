@@ -2,7 +2,8 @@ COMPOSE := docker compose -f docker-compose.dev.yml
 PROTO_PINNED := $(shell sed -n 's/^proto = "\(.*\)"/\1/p' .prototools)
 
 .PHONY: help install toolchain setup services services-stop services-logs dev up \
-	api web landing worker db-migrate db-seed db-generate db-push db-studio \
+	api web landing worker db-migrate db-seed demo demo-arrivals demo-reset \
+	db-generate db-push db-studio \
 	check lint format test build ci browsers e2e e2e-api e2e-web clean \
 	image image-run staging-up staging-down staging-migrate
 
@@ -54,6 +55,15 @@ db-migrate: ## Apply pending migrations
 
 db-seed: ## Seed the database
 	moon run api:db-seed
+
+demo: ## Load sample listings, personas, matches and alert history
+	moon run api:demo-seed
+
+demo-arrivals: ## Publish fresh sample listings for the worker to match and alert on
+	moon run api:demo-arrivals
+
+demo-reset: ## Remove the sample data
+	moon run api:demo-reset
 
 db-generate: ## Generate a drizzle migration from the schema
 	moon run api:db-generate
