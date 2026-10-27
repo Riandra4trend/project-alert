@@ -12,7 +12,7 @@ make demo-arrivals   # publish six fresh listings for the worker to match and al
 make demo-reset      # remove the sample data
 ```
 
-The same commands run as `pnpm --filter @app/api demo seed|arrivals|reset`. Every command refuses to run with `NODE_ENV=production`.
+`make` is not installed by default on Windows. Without it, run the same tasks with moon (`moon run api:demo-seed`, `api:demo-arrivals`, `api:demo-reset`, and `moon run api:dev api:worker web:dev` for the app) or with pnpm (`pnpm --filter @app/api demo seed`, `arrivals` or `reset`). Every command refuses to run with `NODE_ENV=production`.
 
 ## What it creates
 
@@ -71,12 +71,12 @@ Every persona uses the seed password, `Password123` unless `SEED_PASSWORD` is se
 ### Live alerts
 
 1. Keep the worker running and open Mailpit at `http://localhost:8025`
-2. Run `make demo-arrivals`. Six listings aimed at the personas arrive and are matched at once:
-   - Alex and Priya (and `viewer@test.app`) get instant emails
-   - Maya, Jordan and Sam get pending digest alerts, sent at their next digest time
-3. To send a digest now, sign in as one of those personas and set the Delivery time in My alerts, Settings to the current hour
+2. Run `make demo-arrivals`. Six listings aimed at the personas arrive and are matched within seconds:
+   - Alex gets instant emails for the payments backend and Kubernetes platform roles, Priya for the Kubernetes one
+   - Maya, Jordan and Sam get the new matches as digest alerts
+3. A digest goes out at the persona's delivery time, 08:00 in its time zone unless changed in My alerts, Settings. Maya and Jordan get at most one a day, Sam one a week on Mondays, and each digest carries everything pending at that moment. Matches that arrive after the day's digest wait for the next one, so publish arrivals before the delivery time to see them in a digest
 
-Each persona can receive 20 alerts a day. If the worker has just collected real sources, a persona may already have reached that limit, and new matches then wait for the next digest. `make demo` recreates the personas with fresh limits.
+Each account can receive 20 alerts a day; matches beyond that wait for the next digest. Real collection by the worker counts too, so `viewer@test.app` often reaches the limit early. `make demo` recreates the personas, which starts their count again.
 
 ### Subscriptions and billing
 
@@ -100,4 +100,4 @@ Sign in as `admin@test.app` and open Operations:
 
 - Sample and collected data live side by side. Searching for the titles above is the quickest way to find sample listings
 - Dates are relative to when `make demo` ran: trials, grace periods and canceled periods move on as days pass, and the worker expires them on schedule. Rerun `make demo` for a fresh start
-- The digest personas' last digest is dated one day (weekly: six days) before the seed, so the first digest run after their delivery time sends whatever is pending
+- The last digest of Maya and Jordan is dated the day before the seed and Sam's six days before, so their first digest after `make demo` goes out at their next delivery time: right away when 08:00 has already passed in their time zone (for Sam, only on a Monday)

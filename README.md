@@ -137,9 +137,11 @@ Mail is caught by Mailpit at `http://localhost:8025`. On first start the worker 
 
 ```sh
 make demo            # remove any previous sample data and load it again
-make demo-arrivals   # publish six fresh sample listings; with the worker running they are matched and alerted within seconds
+make demo-arrivals   # publish six fresh sample listings for the running worker to match and alert on
 make demo-reset      # remove every sample record
 ```
+
+Without `make` (Windows): `moon run api:demo-seed`, `api:demo-arrivals` or `api:demo-reset`, or `pnpm --filter @app/api demo seed`, `arrivals` or `reset`.
 
 - 277 listings (jobs and freelance projects) from three disabled demo sources, linking to reserved `example.com`, `example.org` and `example.net` addresses and labelled as sample data in every description. They go through the same normalization and ingest as real sources, so cross-source duplicates, quality flags, expiry and the free plan's 24 hour delay behave exactly as they do for collected data
 - A week of collection runs that leaves one demo source healthy, one degraded and one paused after repeated failures
