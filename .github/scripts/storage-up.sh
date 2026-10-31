@@ -2,7 +2,7 @@
 set -euo pipefail
 
 OBJECTS_IMAGE="rustfs/rustfs:1.0.0"
-BUCKET="${STORAGE_BUCKET:-standard}"
+BUCKET="${STORAGE_BUCKET:-project-alert}"
 ACCESS_KEY="${STORAGE_ACCESS_KEY_ID:-app}"
 SECRET_KEY="${STORAGE_SECRET_ACCESS_KEY:-appsecret}"
 ENDPOINT="http://localhost:9100"

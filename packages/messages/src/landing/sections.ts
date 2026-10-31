@@ -10,80 +10,83 @@ export type TLandingStackGroup = {
 
 export const LANDING_FEATURES: readonly TLandingEntry[] = [
 	{
-		title: "Accounts that are finished",
-		body: "Sign-up with email confirmation, password reset, invitations, sessions you can see and revoke, and two-factor sign-in with backup codes.",
+		title: "Jobs and projects, kept apart",
+		body: "Full-time, part-time and contract roles sit in Jobs; fixed-price, hourly and independent engagements sit in Freelance projects. Browse either one or both together.",
 	},
 	{
-		title: "Roles and permissions",
-		body: "One role per user, permissions checked on the server and mirrored in the interface, and nobody can grant more than they hold.",
+		title: "Matches that explain themselves",
+		body: "Each match shows its score and the reasons behind it: the skills you share, your keywords, seniority, location and pay. Skills you lack are listed too.",
 	},
 	{
-		title: "An activity log",
-		body: "Who created, changed or deleted what, and when, recorded across modules and kept for a set number of days.",
+		title: "Must-haves are never traded away",
+		body: "Countries you can work from, remote only, contract types and minimum pay are hard filters. An opportunity that breaks one never reaches you, however good the rest looks.",
 	},
 	{
-		title: "Jobs, mail and files",
-		body: "RabbitMQ workers with retry and dead-letter queues, mail over SMTP, and uploads to any S3 compatible store.",
+		title: "Alerts on your schedule",
+		body: "Subscribers choose instant alerts, a daily digest or a weekly digest by email, and never get the same opportunity twice.",
 	},
 	{
-		title: "Observable from day one",
-		body: "Structured logs, Prometheus metrics, OpenTelemetry tracing, and liveness and readiness probes.",
+		title: "Fresh, honest listings",
+		body: "Every opportunity shows when it was published and when it was last seen. Duplicates posted on several boards are grouped and keep every original link.",
 	},
 	{
-		title: "Boundaries that hold",
-		body: "Each API module is reached only through its index, and the build fails when an import crosses a layer it should not.",
+		title: "Apply where it was posted",
+		body: "Project Alert is not the hiring company. Each listing links to the original posting, so you apply on the source with its own terms.",
 	},
 ];
 
 export const LANDING_STACK: readonly TLandingStackGroup[] = [
 	{
-		title: "API",
-		items: ["Hono", "oRPC", "Effect", "Drizzle", "PostgreSQL"],
+		title: "Remote job boards",
+		items: ["Remote OK", "We Work Remotely", "Himalayas", "Jobicy"],
 	},
 	{
-		title: "Web",
-		items: ["React 19", "TanStack Router", "TanStack Query", "Vite"],
+		title: "International boards",
+		items: ["Arbeitnow", "Hacker News: Who is hiring?"],
 	},
 	{
-		title: "Services",
-		items: ["Redis", "RabbitMQ", "S3 compatible storage", "SMTP"],
+		title: "Freelance and contract work",
+		items: [
+			"Contractor and freelance roles from the boards above",
+			"Hacker News freelancer threads",
+		],
 	},
 	{
-		title: "Tooling",
-		items: ["moon", "pnpm", "Biome", "Vitest", "Playwright"],
+		title: "How they are reached",
+		items: ["Official APIs", "Public RSS feeds", "robots.txt respected"],
 	},
 ];
 
 export const LANDING_STEPS: readonly TLandingEntry[] = [
 	{
-		title: "Clone and set up",
-		body: "One command starts Postgres, Redis, RabbitMQ, mail and file storage on your machine, then migrates and seeds the database.",
+		title: "Create a free account",
+		body: "Browse every collected job and freelance project, search and filter them, and save the ones you like.",
 	},
 	{
-		title: "Copy a module",
-		body: "Notes is the reference module: domain, use cases, storage and routes, with every touchpoint a new module needs listed in one document.",
+		title: "Describe what you do",
+		body: "Add your skills, the roles you want, where you can work and the pay you need. Must-haves and nice-to-haves are kept separate.",
 	},
 	{
-		title: "Ship one image",
-		body: "One container serves the API, the app and this page, and every build reports its own version.",
+		title: "Get matched and alerted",
+		body: "On a paid plan, new opportunities are scored against your profile as they arrive, and the relevant ones reach your inbox.",
 	},
 ];
 
 export const LANDING_FAQ: readonly TLandingEntry[] = [
 	{
-		title: "Do I have to keep every part?",
-		body: "This page is optional and turned on by one setting. The API expects Postgres, Redis, RabbitMQ and an object store, and checks its settings at boot rather than failing later in a request.",
+		title: "What is free?",
+		body: "Browsing, search, filters and a few saved opportunities. Free accounts see new listings after a short delay; paid plans see them immediately and receive alerts.",
 	},
 	{
-		title: "How do I add a feature?",
-		body: "Copy the notes module and follow the module guide, which lists every file a new module, endpoint or permission touches, including the ones a directory listing does not show.",
+		title: "Where do the listings come from?",
+		body: "From public job boards and feeds that allow automated access through an official API or feed, within the limits each source publishes. Every listing names its source and links to the original.",
 	},
 	{
-		title: "How is it tested?",
-		body: "Unit tests run with Vitest, and the API and the app each have an end-to-end suite that CI runs on every pull request.",
+		title: "Can I apply through Project Alert?",
+		body: "No. Applications and proposals go through the original site, which stays the place where the client or employer hires.",
 	},
 	{
-		title: "Where does it run?",
-		body: "Anywhere a container runs. The image holds the API, the app and this page, and the background worker runs from the same image.",
+		title: "Which countries does it cover?",
+		body: "The current sources publish roles across the United States, the United Kingdom and Europe, plus remote roles open worldwide. Canada, Australia and Singapore are covered mainly through remote roles open to them today. When a listing restricts who can apply, the restriction is shown and used as a hard filter.",
 	},
 ];

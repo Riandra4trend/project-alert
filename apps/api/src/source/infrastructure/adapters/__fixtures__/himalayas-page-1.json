@@ -1,0 +1,69 @@
+{
+	"updatedAt": 1792903491,
+	"offset": 0,
+	"limit": 20,
+	"totalCount": 129721,
+	"nextCursor": "cursor-page-2",
+	"jobs": [
+		{
+			"title": "Senior Recruitment Officer",
+			"excerpt": "Are you a driven recruiter with strong headhunting instincts and the grit to succeed in a fast-paced global environment?",
+			"companyName": "Success Matcher",
+			"companySlug": "success-matcher",
+			"companyLogo": "https://cdn-images.himalayas.app/a7c5i1vvb3bo3wgy2lhzypn1fc5z",
+			"employmentType": "Full Time",
+			"minSalary": null,
+			"maxSalary": null,
+			"salaryPeriod": "annual",
+			"seniority": ["Senior"],
+			"currency": null,
+			"locationRestrictions": ["Philippines"],
+			"timezoneRestrictions": [8],
+			"categories": [
+				"Recruiter",
+				"Senior-Recruiter",
+				"Recruitment-Specialist",
+				"Talent-Acquisition-Specialist",
+				"Senior-Recruitment-Consultant",
+				"Senior-Recruitment"
+			],
+			"parentCategories": ["Human Resources"],
+			"description": "<p>Are you a driven recruiter with strong headhunting instincts and the grit to succeed in a fast-paced global environment? <a href=\"https://himalayas.app/companies/success-matcher\">Success Matcher</a> Recruitment is expanding our team and looking for a <strong>Senior</strong><strong>Recruitment Specialist</strong> who can deliver top-quality candidates across the US, UK, and EMEA markets.</p>",
+			"pubDate": 1792903491,
+			"expiryDate": 1798087490,
+			"applicationLink": "https://himalayas.app/companies/success-matcher/jobs/senior-recruitment-officer-3201892381?utm_source=api",
+			"guid": "https://himalayas.app/companies/success-matcher/jobs/senior-recruitment-officer-3201892381"
+		},
+		{
+			"title": "Senior SAP WM / HU Consultant (Freelance)",
+			"excerpt": "Für ein langfristiges SAP-Projekt bei einem Unternehmen aus der Automobilzulieferindustrie suchen wir einen erfahrenen Senior SAP WM / HU Consultant (Freelance).",
+			"companyName": "Sidekick Network GmbH & Co. KG",
+			"companySlug": "sidekick-network-gmbh-co-kg",
+			"companyLogo": "https://cdn-images.himalayas.app/e3ufdbmjqzzb0plxt8skg3m2x7et",
+			"employmentType": "Contractor",
+			"minSalary": null,
+			"maxSalary": null,
+			"salaryPeriod": "annual",
+			"seniority": ["Senior"],
+			"currency": null,
+			"locationRestrictions": ["Germany"],
+			"timezoneRestrictions": [1],
+			"categories": [
+				"SAP-Consultant",
+				"SAP-WM-Consultant",
+				"SAP-ERP-Consultant",
+				"SAP-Handling-Unit-Consultant",
+				"Logistics-IT-Consultant",
+				"SAP-WM-EWM-Consultant",
+				"SAP-MM-WM-Consultant",
+				"SAP-EWM-Senior-Consultant"
+			],
+			"parentCategories": [],
+			"description": "<p>Für ein langfristiges SAP-Projekt bei einem Unternehmen aus der Automobilzulieferindustrie suchen wir einen erfahrenen <strong>Senior SAP WM / HU Consultant (Freelance)</strong>.</p><p>Ziel des Projekts ist die Harmonisierung und Weiterentwicklung bestehender SAP-Warehouse-Management- und Handling-Unit-Prozesse an mehreren Standorten auf Basis von SAP ECC.</p>",
+			"pubDate": 1792903463,
+			"expiryDate": 1798087462,
+			"applicationLink": "https://himalayas.app/companies/sidekick-network-gmbh-co-kg/jobs/senior-sap-wm-hu-consultant-freelance?utm_source=api",
+			"guid": "https://himalayas.app/companies/sidekick-network-gmbh-co-kg/jobs/senior-sap-wm-hu-consultant-freelance"
+		}
+	]
+}

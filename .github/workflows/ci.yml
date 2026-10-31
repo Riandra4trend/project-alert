@@ -110,7 +110,7 @@ jobs:
       SMTP_URL: smtp://localhost:1025
       MAILPIT_URL: http://localhost:8025
       STORAGE_ENDPOINT: http://localhost:9100
-      STORAGE_BUCKET: standard
+      STORAGE_BUCKET: project-alert
       STORAGE_ACCESS_KEY_ID: app
       STORAGE_SECRET_ACCESS_KEY: appsecret
     steps:
@@ -182,7 +182,7 @@ jobs:
       SMTP_URL: smtp://localhost:1025
       MAILPIT_URL: http://localhost:8025
       STORAGE_ENDPOINT: http://localhost:9100
-      STORAGE_BUCKET: standard
+      STORAGE_BUCKET: project-alert
       STORAGE_ACCESS_KEY_ID: app
       STORAGE_SECRET_ACCESS_KEY: appsecret
     steps:

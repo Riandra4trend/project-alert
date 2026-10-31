@@ -15,11 +15,13 @@
 		"@app/permissions": "workspace:*",
 		"@app/schemas": "workspace:*",
 		"@playwright/test": "^1.64.1",
+		"@types/pg": "catalog:",
+		"pg": "catalog:",
 		"typescript": "catalog:"
 	},
 	"dependencies": {
-		"ts-pattern": "catalog:",
 		"@app/api": "workspace:*",
-		"@app/web": "workspace:*"
+		"@app/web": "workspace:*",
+		"ts-pattern": "catalog:"
 	}
 }

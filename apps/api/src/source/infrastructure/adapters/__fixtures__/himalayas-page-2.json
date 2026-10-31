@@ -1,0 +1,38 @@
+{
+	"updatedAt": 1792903491,
+	"offset": 0,
+	"limit": 20,
+	"totalCount": 129721,
+	"jobs": [
+		{
+			"title": "Data Scientist",
+			"excerpt": "As the first Unified Growth Platform, Thirdwave empowers blockchain projects with the analytics and insights to understand their customers and the actions that accelerate their growth.",
+			"companyName": "Thirdwave",
+			"companySlug": "thirdwave",
+			"companyLogo": "https://cdn-images.himalayas.app/5y011vmayca1y0rcrwaygy7893kz",
+			"employmentType": "Full Time",
+			"minSalary": 149500,
+			"maxSalary": 179500,
+			"salaryPeriod": "annual",
+			"seniority": ["Mid-level"],
+			"currency": "USD",
+			"locationRestrictions": ["United States"],
+			"timezoneRestrictions": [-10, -9, -8, -7, -6, -5, 14],
+			"categories": [
+				"Data-Scientist",
+				"Blockchain-Data-Scientist",
+				"Machine-Learning-Scientist",
+				"Quantitative-Analyst",
+				"Data-Science-Expert",
+				"Data-Science",
+				"Data-Science-Specialist"
+			],
+			"parentCategories": ["Data Science"],
+			"description": "<div class=\"description\">\n<p>As the first Unified Growth Platform, <a href=\"https://himalayas.app/companies/thirdwave\">Thirdwave</a> empowers blockchain projects with the analytics and insights to understand their customers and the actions that accelerate their growth. We deliver the key infrastructure and tools to enable projects to control their destiny. We connect people to the projects, games, and communities they love.</p>",
+			"pubDate": 1792903394,
+			"expiryDate": 1798087394,
+			"applicationLink": "https://himalayas.app/companies/thirdwave/jobs/data-scientist?utm_source=api",
+			"guid": "https://himalayas.app/companies/thirdwave/jobs/data-scientist"
+		}
+	]
+}

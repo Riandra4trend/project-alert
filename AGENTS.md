@@ -1,6 +1,6 @@
-# Standard
+# Project Alert
 
-Full-stack TypeScript monorepo: moon + pnpm workspaces, Hono + oRPC + Effect (`apps/api`), TanStack Router SPA under `/app` (`apps/web`), static Astro landing page at `/` (`apps/landing`), shared packages under `packages/`.
+Job and freelance opportunity discovery built on a full-stack TypeScript monorepo: moon + pnpm workspaces, Hono + oRPC + Effect (`apps/api`), TanStack Router SPA under `/app` (`apps/web`), static Astro landing page at `/` (`apps/landing`), shared packages under `packages/`. `README.md` describes the product; `docs/as-built-architecture.md` records how it is built.
 
 ## Read this before you write
 
@@ -13,7 +13,7 @@ Full-stack TypeScript monorepo: moon + pnpm workspaces, Hono + oRPC + Effect (`a
 | Running or operating the stack | `README.md` to run it locally, `docs/operations/` for everything else |
 
 `apps/api` is organised **by module, not by layer**: `src/<module>/` for each of `activity auth
-health newsletter note permission role user`, with `domain/`, `application/`, `infrastructure/` and
+health matching newsletter note notification opportunity permission profile role source subscription user`, with `domain/`, `application/`, `infrastructure/` and
 `presentation/` inside it, plus `src/shared/` (vocabulary), `src/platform/` (db, cache, queue, mail,
 http, config) and `src/bootstrap/` (composition root). A module is reachable only through its
 `index.ts`; the allowed edges live in `apps/api/scripts/architecture-rules.ts` and are enforced by
@@ -32,7 +32,9 @@ Every project carries one moon tag, and `constraints.tagRelationships` in `.moon
 
 ## Keep the repository neutral
 
-This is a reusable boilerplate, so no client, company, partner, or vendor name belongs anywhere in it. That covers documentation, code and comments, string constants in `@app/messages`, test fixtures, branch names, commit messages, and pull request titles and descriptions. It covers abbreviations and initialisms too, because a short form in a commit subject is just as searchable as the full name.
+No client, company, partner, or vendor name belongs in the code base beyond product data. That covers documentation, code and comments, string constants in `@app/messages`, test fixtures, branch names, commit messages, and pull request titles and descriptions. It covers abbreviations and initialisms too, because a short form in a commit subject is just as searchable as the full name.
+
+Product data is the exception: the source catalog, adapters, their fixtures, landing copy about sources and the source registry name the job boards and marketplaces they describe, because the product cannot work without them. Keep those names inside that data and out of commit subjects, branch names and unrelated code.
 
 When external material has to be described, name what it is rather than who produced it: "the engineering standards rubric" or "an external review rubric" carries the meaning without naming anyone. The same goes for a person, who is "the PM" or "the reviewer", never a name.
 

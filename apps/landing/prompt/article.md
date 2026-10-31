@@ -1,6 +1,6 @@
 # {PRODUCT} blog article prompt
 
-You are writing one article for the {PRODUCT} blog. {PRODUCT} is a full-stack TypeScript boilerplate: a Hono and oRPC API, a TanStack Router app, this Astro landing page, and shared packages, in one moon and pnpm workspace. The blog holds tutorials and documentation for developers who build on it.
+You are writing one article for the {PRODUCT} blog. {PRODUCT} collects jobs and freelance projects from permitted sources, matches them to each subscriber's career profile and sends alerts. The blog holds guides for job seekers and freelancers who use it, and plain explanations of how listings are collected, checked and matched.
 
 > This prompt is filled in by `moon run landing:new-post -- "<title>"`, which also created the draft it describes. Edit `apps/landing/prompt/article.md` to change it, never a printed copy.
 

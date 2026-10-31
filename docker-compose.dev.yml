@@ -1,4 +1,4 @@
-name: standard-dev
+name: project-alert-dev
 
 services:
   postgres:
@@ -11,7 +11,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - standard-postgres:/var/lib/postgresql/data
+      - project-alert-postgres:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d app"]
       interval: 5s
@@ -57,7 +57,7 @@ services:
       - "9100:9000"
       - "9101:9001"
     volumes:
-      - standard-objects:/data
+      - project-alert-objects:/data
 
   objects-bucket:
     image: curlimages/curl:8.22.0
@@ -68,9 +68,9 @@ services:
       - -c
       - >-
         until curl -sf -o /dev/null --aws-sigv4 "aws:amz:us-east-1:s3"
-        --user app:appsecret -X PUT http://objects:9000/standard
+        --user app:appsecret -X PUT http://objects:9000/project-alert
         || curl -s --aws-sigv4 "aws:amz:us-east-1:s3" --user app:appsecret
-        http://objects:9000/standard -o /dev/null -w "%{http_code}" | grep -q 200;
+        http://objects:9000/project-alert -o /dev/null -w "%{http_code}" | grep -q 200;
         do sleep 1; done
 
   mailpit:
@@ -86,5 +86,5 @@ services:
       retries: 10
 
 volumes:
-  standard-postgres:
-  standard-objects:
+  project-alert-postgres:
+  project-alert-objects:

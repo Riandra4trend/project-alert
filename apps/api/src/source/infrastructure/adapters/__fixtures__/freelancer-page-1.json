@@ -1,0 +1,407 @@
+{
+	"status": "success",
+	"request_id": "fixture",
+	"result": {
+		"projects": [
+			{
+				"id": 40785547,
+				"owner_id": null,
+				"title": "Retail Dynamics 365 Live Demo",
+				"status": "active",
+				"seo_url": "sales/Retail-Dynamics-Live-Demo",
+				"currency": {
+					"id": 1,
+					"code": "USD",
+					"sign": "$",
+					"name": "US Dollar",
+					"exchange_rate": 1.0,
+					"country": "US",
+					"is_external": false,
+					"is_escrowcom_supported": true
+				},
+				"description": "I need a Microsoft Dynamics 365 Customer Insights & Sales specialist who can spin up an end-to-end retail demo right away. The storyline must cover every key journey in our brief\u2014turning first-time online buyers into loyal repeat shoppers, re-engaging lapsed customers, and creating in-the-moment offers that blend in-store and online behaviour.  \n\nFor data, please bring your own realistic mock POS ",
+				"jobs": [
+					{
+						"id": 64,
+						"name": "Sales",
+						"category": {
+							"id": 6,
+							"name": "Sales & Marketing"
+						},
+						"seo_url": "sales",
+						"local": false
+					},
+					{
+						"id": 977,
+						"name": "Business Intelligence",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "business_intelligence",
+						"local": false
+					},
+					{
+						"id": 1039,
+						"name": "Data Analytics",
+						"category": {
+							"id": 4,
+							"name": "Data Entry & Admin"
+						},
+						"seo_url": "data_analytics",
+						"local": false
+					},
+					{
+						"id": 1641,
+						"name": "Dynamic 365",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "dynamic_365",
+						"local": false
+					}
+				],
+				"preview_description": "I need a Microsoft Dynamics 365 Customer Insights & Sales specialist who can spin up an end-to-end r",
+				"deleted": false,
+				"nonpublic": false,
+				"type": "fixed",
+				"bidperiod": 7,
+				"budget": {
+					"minimum": 30.0,
+					"maximum": 250.0,
+					"name": null,
+					"project_type": null,
+					"currency_id": null
+				},
+				"hourly_project_info": null,
+				"bid_stats": {
+					"bid_count": 5,
+					"bid_avg": 129.0,
+					"min_amount": null,
+					"max_amount": null,
+					"min_period": null,
+					"max_period": null,
+					"bidder_count_per_country": null,
+					"min_review_count": null,
+					"max_review_count": null
+				},
+				"time_submitted": 1792908797,
+				"time_updated": 1792908797,
+				"submitdate": 1792908797,
+				"language": "en",
+				"local": false,
+				"frontend_project_status": "open"
+			},
+			{
+				"id": 40785545,
+				"owner_id": null,
+				"title": "PSCAD & PowerFactory Tutoring Needed -- 2",
+				"status": "active",
+				"seo_url": "tutoring/PSCAD-PowerFactory-Tutoring-Needed",
+				"currency": {
+					"id": 4,
+					"code": "GBP",
+					"sign": "£",
+					"name": "British Pounds",
+					"exchange_rate": 1.33745,
+					"country": "UK",
+					"is_external": false,
+					"is_escrowcom_supported": false
+				},
+				"description": "I am a complete beginner with both PSCAD and DigSilent PowerFactory, and I need guided, hands-on tutoring that starts from the ground up. The focus is strictly on basic concepts and navigation: understanding the interface, creating a new project, placing and wiring components, configuring data, running a simple simulation, and locating key results such as waveforms and numerical outputs.  \n\nSessio",
+				"jobs": [
+					{
+						"id": 42,
+						"name": "Engineering",
+						"category": {
+							"id": 5,
+							"name": "Engineering & Science"
+						},
+						"seo_url": "engineering",
+						"local": false
+					},
+					{
+						"id": 63,
+						"name": "Matlab and Mathematica",
+						"category": {
+							"id": 5,
+							"name": "Engineering & Science"
+						},
+						"seo_url": "matlab_mathematica",
+						"local": false
+					},
+					{
+						"id": 184,
+						"name": "Electrical Engineering",
+						"category": {
+							"id": 5,
+							"name": "Engineering & Science"
+						},
+						"seo_url": "electrical_engineering",
+						"local": false
+					},
+					{
+						"id": 329,
+						"name": "Mathematics",
+						"category": {
+							"id": 5,
+							"name": "Engineering & Science"
+						},
+						"seo_url": "mathematics",
+						"local": false
+					},
+					{
+						"id": 695,
+						"name": "Microsoft SQL Server",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "microsoft_sql_server",
+						"local": false
+					},
+					{
+						"id": 1503,
+						"name": "Power BI",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "power_bi",
+						"local": false
+					},
+					{
+						"id": 1591,
+						"name": "Teaching/Lecturing",
+						"category": {
+							"id": 12,
+							"name": "Trades & Services"
+						},
+						"seo_url": "teaching_lecturing",
+						"local": false
+					},
+					{
+						"id": 1707,
+						"name": "Simulation",
+						"category": {
+							"id": 5,
+							"name": "Engineering & Science"
+						},
+						"seo_url": "simulation",
+						"local": false
+					},
+					{
+						"id": 2650,
+						"name": "Zoom",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "zoom",
+						"local": false
+					},
+					{
+						"id": 3501,
+						"name": "Tutoring",
+						"category": {
+							"id": 102,
+							"name": "Education"
+						},
+						"seo_url": "tutoring",
+						"local": false
+					}
+				],
+				"preview_description": "I am a complete beginner with both PSCAD and DigSilent PowerFactory, and I need guided, hands-on tut",
+				"deleted": false,
+				"nonpublic": false,
+				"type": "fixed",
+				"bidperiod": 7,
+				"budget": {
+					"minimum": 10.0,
+					"maximum": 20.0,
+					"name": null,
+					"project_type": null,
+					"currency_id": null
+				},
+				"hourly_project_info": null,
+				"bid_stats": {
+					"bid_count": 1,
+					"bid_avg": 10.0,
+					"min_amount": null,
+					"max_amount": null,
+					"min_period": null,
+					"max_period": null,
+					"bidder_count_per_country": null,
+					"min_review_count": null,
+					"max_review_count": null
+				},
+				"time_submitted": 1792908792,
+				"time_updated": 1792908792,
+				"submitdate": 1792908792,
+				"language": "en",
+				"local": false,
+				"frontend_project_status": "open"
+			},
+			{
+				"id": 40785538,
+				"owner_id": null,
+				"title": "Badminton Live Scores & News App based on our Company existing website, Criclive.in",
+				"status": "active",
+				"seo_url": "api-integration/Badminton-Live-Scores-News-App",
+				"currency": {
+					"id": 1,
+					"code": "USD",
+					"sign": "$",
+					"name": "US Dollar",
+					"exchange_rate": 1.0,
+					"country": "US",
+					"is_external": false,
+					"is_escrowcom_supported": true
+				},
+				"description": "Project Title: Badminton Live Score & News Cross-Platform App\n\nI am looking to build a professional Badminton Live Score and News cross-platform application based on my existing website, Criclive.in. The goal is to expand into badminton coverage while maintaining consistent company branding, a modern user interface, and a smooth user experience across platforms.\n\nProject Requirements\n\n- Cross-Plat",
+				"jobs": [
+					{
+						"id": 3,
+						"name": "PHP",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "php",
+						"local": false
+					},
+					{
+						"id": 17,
+						"name": "Website Design",
+						"category": {
+							"id": 3,
+							"name": "Design, Media & Architecture"
+						},
+						"seo_url": "website_design",
+						"local": false
+					},
+					{
+						"id": 44,
+						"name": "Mobile App Development",
+						"category": {
+							"id": 9,
+							"name": "Mobile Phones & Computing"
+						},
+						"seo_url": "mobile_app_development",
+						"local": false
+					},
+					{
+						"id": 59,
+						"name": "Android",
+						"category": {
+							"id": 9,
+							"name": "Mobile Phones & Computing"
+						},
+						"seo_url": "android",
+						"local": false
+					},
+					{
+						"id": 1092,
+						"name": "Backend Development",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "backend_development",
+						"local": false
+					},
+					{
+						"id": 1314,
+						"name": "React Native",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "react_native",
+						"local": false
+					},
+					{
+						"id": 1315,
+						"name": "Flutter",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "flutter",
+						"local": false
+					},
+					{
+						"id": 2165,
+						"name": "API Integration",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "api_integration",
+						"local": false
+					},
+					{
+						"id": 2298,
+						"name": "Content Management System (CMS)",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "content_management_system",
+						"local": false
+					},
+					{
+						"id": 3536,
+						"name": "iOS",
+						"category": {
+							"id": 1,
+							"name": "Websites, IT & Software"
+						},
+						"seo_url": "ios",
+						"local": false
+					}
+				],
+				"preview_description": "Project Title: Badminton Live Score & News Cross-Platform App\n\nI am looking to build a professional ",
+				"deleted": false,
+				"nonpublic": false,
+				"type": "hourly",
+				"bidperiod": 7,
+				"budget": {
+					"minimum": 50.0,
+					"maximum": 200.0,
+					"name": null,
+					"project_type": null,
+					"currency_id": null
+				},
+				"hourly_project_info": {
+					"commitment": {
+						"hours": 40,
+						"interval": "week"
+					},
+					"duration_enum": "unspecified"
+				},
+				"bid_stats": {
+					"bid_count": 22,
+					"bid_avg": 99.86363636363636,
+					"min_amount": null,
+					"max_amount": null,
+					"min_period": null,
+					"max_period": null,
+					"bidder_count_per_country": null,
+					"min_review_count": null,
+					"max_review_count": null
+				},
+				"time_submitted": 1792908406,
+				"time_updated": 1792908406,
+				"submitdate": 1792908406,
+				"language": "en",
+				"local": false,
+				"frontend_project_status": "open"
+			}
+		],
+		"total_count": 4,
+		"users": null,
+		"selected_bids": null
+	}
+}

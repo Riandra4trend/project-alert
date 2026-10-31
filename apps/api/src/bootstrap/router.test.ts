@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { A, D } from "@mobily/ts-belt";
 import {
 	type AnyProcedure,
@@ -18,8 +19,9 @@ const PATH_SEPARATOR = ".";
 const ENV_SEPARATOR = "=";
 const ENV_COMMENT = "#";
 const NOT_FOUND_INDEX = -1;
-const EXAMPLE_ENV_PATH = new URL("../../.env.example", import.meta.url)
-	.pathname;
+const EXAMPLE_ENV_PATH = fileURLToPath(
+	new URL("../../.env.example", import.meta.url),
+);
 
 const envEntryOf = (line: string): readonly [string, string] | undefined => {
 	const trimmed = line.trim();
@@ -50,8 +52,36 @@ const { routerBuild } = await import("#/bootstrap/router.ts");
 const PUBLIC_PROCEDURES: readonly string[] = [
 	"health.check",
 	"newsletter.subscribe",
+	"opportunity.list",
+	"opportunity.get",
+	"opportunity.facets",
+	"source.publicList",
+	"subscription.plans",
+	"notification.unsubscribe",
 ];
-const SESSION_ONLY_PROCEDURES: readonly string[] = ["me.get"];
+const SESSION_ONLY_PROCEDURES: readonly string[] = [
+	"me.get",
+	"opportunity.saved.list",
+	"opportunity.saved.add",
+	"opportunity.saved.remove",
+	"opportunity.searches.list",
+	"opportunity.searches.create",
+	"opportunity.searches.remove",
+	"profile.get",
+	"profile.update",
+	"subscription.me",
+	"subscription.startTrial",
+	"subscription.checkout",
+	"subscription.completeCheckout",
+	"subscription.cancel",
+	"subscription.resume",
+	"match.list",
+	"match.summary",
+	"match.feedback",
+	"notification.preferences",
+	"notification.updatePreferences",
+	"notification.history",
+];
 
 const SESSION: TSession = {
 	user: { id: "u1", email: "a@b.test", name: "A", role: "viewer" },

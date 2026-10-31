@@ -2,7 +2,8 @@ COMPOSE := docker compose -f docker-compose.dev.yml
 PROTO_PINNED := $(shell sed -n 's/^proto = "\(.*\)"/\1/p' .prototools)
 
 .PHONY: help install toolchain setup services services-stop services-logs dev up \
-	api web landing worker db-migrate db-seed db-generate db-push db-studio \
+	api web landing worker db-migrate db-seed demo demo-arrivals demo-reset \
+	db-generate db-push db-studio \
 	check lint format test build ci browsers e2e e2e-api e2e-web clean \
 	image image-run staging-up staging-down staging-migrate
 
@@ -32,10 +33,10 @@ services-logs: ## Tail the docker service logs
 	$(COMPOSE) logs -f
 
 dev: services ## Start the services, then print the next steps
-	@echo "Services up. Run 'make api' and 'make web' in separate terminals."
+	@echo "Services up. Run 'make api', 'make worker' and 'make web' in separate terminals."
 
-up: services ## Start the services, the api and the web together
-	moon run api:dev web:dev
+up: services ## Start the services, the api, the worker and the web together
+	moon run api:dev api:worker web:dev
 
 api: ## Run the api on :3001
 	moon run api:dev
@@ -55,6 +56,15 @@ db-migrate: ## Apply pending migrations
 db-seed: ## Seed the database
 	moon run api:db-seed
 
+demo: ## Load sample listings, personas, matches and alert history
+	moon run api:demo-seed
+
+demo-arrivals: ## Publish fresh sample listings for the worker to match and alert on
+	moon run api:demo-arrivals
+
+demo-reset: ## Remove the sample data
+	moon run api:demo-reset
+
 db-generate: ## Generate a drizzle migration from the schema
 	moon run api:db-generate
 
@@ -65,10 +75,10 @@ db-studio: ## Open drizzle studio
 	moon run api:db-studio
 
 image: ## Build the production container image
-	docker build -t standard:$(shell node -p "require('./package.json').version") -t standard:latest .
+	docker build -t project-alert:$(shell node -p "require('./package.json').version") -t project-alert:latest .
 
 image-run: ## Run the production image against the local services
-	docker run --rm -p 3001:3001 --env-file apps/api/.env standard:latest
+	docker run --rm -p 3001:3001 --env-file apps/api/.env project-alert:latest
 
 staging-up: ## Start the staging stack from .env.staging
 	docker compose -f docker-compose.staging.yml --env-file .env.staging up -d
@@ -110,3 +120,11 @@ e2e: e2e-api e2e-web ## All end-to-end tests
 
 clean: ## Clear the moon cache
 	moon clean
+
+.PHONY: registry registry-check
+
+registry: ## Build the source registry workbook from docs/source-registry/sources.json
+	python docs/source-registry/build_registry.py
+
+registry-check: ## Validate the source registry workbook
+	python docs/source-registry/check_registry.py

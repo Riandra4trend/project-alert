@@ -5,6 +5,10 @@ export const CACHE_KEY_SEPARATOR = ":";
 export const CACHE_NAMESPACE = {
 	RATE_LIMIT: "rate-limit",
 	JOB_DEDUPE: "job-dedupe",
+	SCHEDULE_LOCK: "schedule-lock",
+	SOURCE_LOCK: "source-lock",
+	ROBOTS: "robots",
+	ALERT_CAP: "alert-cap",
 } as const;
 
 export type TCacheNamespace =

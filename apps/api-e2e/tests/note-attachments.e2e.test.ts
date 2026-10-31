@@ -102,7 +102,11 @@ describe("note attachments", () => {
 			`${BASE_URL}/api/notes/${noteId}/attachments`,
 			{
 				method: "POST",
-				headers: { cookie, "Content-Type": "application/octet-stream" },
+				headers: {
+					cookie,
+					"Content-Type": "application/octet-stream",
+					Connection: "close",
+				},
 				body: new Uint8Array(OVERSIZED_BYTES),
 			},
 		);

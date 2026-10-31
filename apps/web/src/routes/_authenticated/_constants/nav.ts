@@ -1,17 +1,28 @@
 import { NAV_MESSAGE } from "@app/messages";
 import { A } from "@mobily/ts-belt";
-import { PERMISSION, type TPermission } from "@app/permissions";
-import type { LinkProps } from "@tanstack/react-router";
-import type { LucideIcon } from "lucide-react";
+import { PERMISSION } from "@app/permissions";
 import {
 	Activity,
 	KeyRound,
 	LayoutDashboard,
 	Mail,
 	Shield,
-	StickyNote,
 	Users,
 } from "lucide-react";
+import { OPERATIONS_ITEMS } from "#/routes/_authenticated/_constants/nav-operations.ts";
+import {
+	DISCOVER_ITEMS,
+	WORKSPACE_ITEMS,
+} from "#/routes/_authenticated/_constants/nav-product.ts";
+import type {
+	TNavGroup,
+	TNavItem,
+} from "#/routes/_authenticated/_constants/nav-types.ts";
+
+export type {
+	TNavGroup,
+	TNavItem,
+} from "#/routes/_authenticated/_constants/nav-types.ts";
 
 export const NAV_ACTIVE_LAYOUT_ID = "nav-active-indicator";
 export const NAV_HOVER_LAYOUT_ID = "nav-hover-indicator";
@@ -21,30 +32,11 @@ export const ROUTER_STATUS = {
 	IDLE: "idle",
 } as const;
 
-export type TNavItem = {
-	to: LinkProps["to"];
-	label: string;
-	permissions: readonly TPermission[];
-	icon: LucideIcon;
-};
-
-export type TNavGroup = {
-	label: string;
-	items: readonly TNavItem[];
-};
-
 const DASHBOARD_ITEM: TNavItem = {
 	to: "/dashboard",
 	label: NAV_MESSAGE.DASHBOARD,
 	permissions: [],
 	icon: LayoutDashboard,
-};
-
-const NOTES_ITEM: TNavItem = {
-	to: "/notes",
-	label: NAV_MESSAGE.NOTES,
-	permissions: [PERMISSION.NOTE_READ],
-	icon: StickyNote,
 };
 
 const ADMINISTRATION_ITEMS: readonly TNavItem[] = [
@@ -81,7 +73,12 @@ const ADMINISTRATION_ITEMS: readonly TNavItem[] = [
 ];
 
 export const NAV_GROUPS: readonly TNavGroup[] = [
-	{ label: NAV_MESSAGE.GROUP_WORKSPACE, items: [DASHBOARD_ITEM, NOTES_ITEM] },
+	{
+		label: NAV_MESSAGE.GROUP_DISCOVER,
+		items: [DASHBOARD_ITEM, ...DISCOVER_ITEMS],
+	},
+	{ label: NAV_MESSAGE.GROUP_WORKSPACE, items: WORKSPACE_ITEMS },
+	{ label: NAV_MESSAGE.GROUP_OPERATIONS, items: OPERATIONS_ITEMS },
 	{ label: NAV_MESSAGE.GROUP_ADMINISTRATION, items: ADMINISTRATION_ITEMS },
 ];
 

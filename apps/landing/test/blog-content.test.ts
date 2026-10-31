@@ -25,7 +25,7 @@ const VALID = {
 	description:
 		"A description long enough to pass the lower bound of the rules, and short enough for the upper one.",
 	publishedAt: "2026-10-21",
-	tags: [BLOG_TAG.MODULES],
+	tags: [BLOG_TAG.SOURCES],
 };
 
 const sourceOf = (
@@ -88,7 +88,7 @@ describe("the content checks", () => {
 			POST_CHECK_MESSAGE.TAG_COUNT(BLOG_RULES.tagCount, 0),
 		]);
 		expect(
-			messagesOf(sourceOf({ tags: [BLOG_TAG.MODULES, BLOG_TAG.MODULES] })),
+			messagesOf(sourceOf({ tags: [BLOG_TAG.SOURCES, BLOG_TAG.SOURCES] })),
 		).toEqual([POST_CHECK_MESSAGE.TAG_REPEATED]);
 	});
 

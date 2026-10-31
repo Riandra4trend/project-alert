@@ -1,0 +1,43 @@
+{
+	"apiVersion": "2.2.19",
+	"jobCount": 2,
+	"nextCursor": "cursor-page-2",
+	"hasMore": true,
+	"success": true,
+	"jobs": [
+		{
+			"id": 156858,
+			"url": "https://jobicy.com/jobs/156858-senior-software-engineer-fundraising-remote",
+			"jobSlug": "156858-senior-software-engineer-fundraising-remote",
+			"jobTitle": "Senior Software Engineer (Fundraising) \u2014 Remote",
+			"companyName": "GiveDirectly",
+			"companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/07307149-221.png",
+			"jobIndustry": ["Software Engineering"],
+			"jobType": ["Full-Time"],
+			"jobGeo": "Canada,  UK,  USA",
+			"jobLevel": "Senior",
+			"jobExcerpt": "About GiveDirectly What if the most effective way to fight poverty was also the simplest: give people money and trust them to decide what they need? Since 2011, GiveDirectly has proven that idea at scale. We’ve delivered more than $1B in cash directly to 2+ million people living in poverty and crisis across 15 countries,&hellip;",
+			"jobDescription": "<p><strong>About <a href=\"https://jobicy.com/company/givedirectly\" target=\"_blank\" rel=\"noopener\">GiveDirectly</a></strong><strong> </strong></p>\n<p>What if the most effective way to fight poverty was also the simplest: give people money and trust them to decide what they need?</p>",
+			"pubDate": "2026-10-24T20:22:15+00:00",
+			"salaryMin": 181130,
+			"salaryMax": 181130,
+			"salaryCurrency": "USD",
+			"salaryPeriod": "yearly"
+		},
+		{
+			"id": 156855,
+			"url": "https://jobicy.com/jobs/156855-customer-success-manager-enterprise",
+			"jobSlug": "156855-customer-success-manager-enterprise",
+			"jobTitle": "Customer Success Manager, Enterprise",
+			"companyName": "Motive",
+			"companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/5cfcac16-221.jpg",
+			"jobIndustry": ["Customer Support & Success"],
+			"jobType": ["Full-Time"],
+			"jobGeo": "Mexico",
+			"jobLevel": "Director",
+			"jobExcerpt": "Who we are: Motive empowers the people who run physical operations with tools to make their work safer, more productive, and more profitable. For the first time ever, safety, operations and finance teams can manage their drivers, vehicles, equipment, and fleet related spend in a single system. Combined with industry leading AI, the Motive platform&hellip;",
+			"jobDescription": "<p><strong>Who we are:</strong></p>\n<p><a href=\"https://jobicy.com/company/motive\" target=\"_blank\" rel=\"noopener\">Motive</a> empowers the people who run physical operations with tools to make their work safer, more productive, and more profitable. For the first time ever, safety, operations and finance teams can manage their drivers, vehicles, equipment, and fleet related spend in a single system. Combined with industry leading AI, the Motive platform gives you complete visibility and control, a",
+			"pubDate": "2026-10-24T20:22:12+00:00"
+		}
+	]
+}

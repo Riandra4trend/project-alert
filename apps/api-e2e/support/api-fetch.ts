@@ -3,7 +3,7 @@ import { BASE_URL } from "./client.ts";
 type TApiRequest = {
 	path: string;
 	cookie: string;
-	method?: "GET" | "POST" | "PATCH" | "DELETE";
+	method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 	body?: unknown;
 };
 

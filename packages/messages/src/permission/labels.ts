@@ -16,6 +16,15 @@ export const PERMISSION_LABEL = {
 	"activity:read": "View the activity log",
 	"newsletter:read": "View newsletter subscribers",
 	"newsletter:delete": "Remove newsletter subscribers",
+	"source:read": "View sources, collection runs and source health",
+	"source:update": "Enable, disable and configure sources",
+	"source:run": "Start a manual collection run",
+	"opportunity:review": "Review collected opportunities and data quality",
+	"opportunity:moderate": "Hide, close or unlink collected opportunities",
+	"notification:read": "View alert deliveries and failures",
+	"notification:retry": "Retry failed alert deliveries",
+	"subscription:read": "View subscription and billing statistics",
+	"plan:update": "Edit plans, prices and entitlements",
 } as const satisfies Record<TPermission, string>;
 
 export const ROLE_LABEL = {

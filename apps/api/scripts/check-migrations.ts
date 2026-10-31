@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { A } from "@mobily/ts-belt";
 import { match } from "ts-pattern";
 import { violationsFor, type TMigrationViolation } from "./migration-check.ts";
 import { MIGRATION_SAFETY_MARKER } from "./migration-rules.ts";
 
-const MIGRATIONS = new URL("../drizzle", import.meta.url).pathname;
+const MIGRATIONS = fileURLToPath(new URL("../drizzle", import.meta.url));
 const SQL_EXTENSION = ".sql";
 const EXIT_FAILURE = 1;
 

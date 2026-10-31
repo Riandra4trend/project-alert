@@ -9,6 +9,10 @@ import {
 	stringListParse,
 } from "#/platform/config/env-parsers.ts";
 import {
+	productEnvRefine,
+	productEnvShape,
+} from "#/platform/config/product-env-rules.ts";
+import {
 	storageEnvRefine,
 	storageEnvShape,
 } from "#/platform/config/storage-env-rules.ts";
@@ -72,8 +76,12 @@ export const envSchema = z
 		REDIS_URL: z.string().min(1),
 		RABBITMQ_URL: z.string().min(1),
 		...storageEnvShape,
+		...productEnvShape,
 		SMTP_URL: z.string().min(1).default("smtp://localhost:1025"),
-		MAIL_FROM: z.string().min(1).default("Standard <no-reply@standard.test>"),
+		MAIL_FROM: z
+			.string()
+			.min(1)
+			.default("Project Alert <alerts@project-alert.test>"),
 		BETTER_AUTH_URL: z.url(),
 		BETTER_AUTH_SECRET: z.string().min(32),
 		AUTH_COOKIE_DOMAIN: z.preprocess(
@@ -124,6 +132,7 @@ export const envSchema = z
 	.superRefine((env, context): void => {
 		authEnvRefine(env, context, env.NODE_ENV === NODE_ENV.PRODUCTION);
 		storageEnvRefine(env, context, env.NODE_ENV === NODE_ENV.PRODUCTION);
+		productEnvRefine(env, context, env.NODE_ENV === NODE_ENV.PRODUCTION);
 		match(env.NODE_ENV)
 			.with(NODE_ENV.PRODUCTION, (): void => {
 				httpsRequire(env.WEB_ORIGIN, ENV_KEY.WEB_ORIGIN, context);

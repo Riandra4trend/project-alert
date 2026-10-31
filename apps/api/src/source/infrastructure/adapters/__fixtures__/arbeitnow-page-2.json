@@ -1,0 +1,38 @@
+{
+	"data": [
+		{
+			"slug": "staff-product-manager-product-discovery-engine-munich-100134",
+			"company_name": "Constructor",
+			"title": "Staff Product Manager: Product Discovery Engine",
+			"description": "<h1><strong>Staff Product Manager, Product Discovery Engine</strong></h1><p style=\"min-height:1.5em\"></p>",
+			"remote": false,
+			"url": "https://www.arbeitnow.com/jobs/companies/constructor/staff-product-manager-product-discovery-engine-munich-100134",
+			"tags": ["Product"],
+			"job_types": ["Full Time"],
+			"location": "Remote",
+			"created_at": 1792885212
+		},
+		{
+			"slug": "senior-rf-engineer-kassel-hesse-299711",
+			"company_name": "Axon",
+			"title": "Senior RF Engineer",
+			"description": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h4&gt;&lt;strong&gt;Join Axon and be a Force for Good.&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;At Axon, we’re on a mission to Protect Life. We’re explorers, pursuing society’s most critical safety and justice issues with our ecosystem of devices and cloud software. Like our products, we work better together. We connect with candor and care, seeking out diverse perspectives from our customers, communities and each other.&lt;br&gt;&lt;br&gt;Life at Axon is fast-paced, challenging and meaningful. Here, you’ll take ownership and drive real change. Constant",
+			"remote": false,
+			"url": "https://www.arbeitnow.com/jobs/companies/axon/senior-rf-engineer-kassel-hesse-299711",
+			"tags": ["2024 Dedrone R&D"],
+			"job_types": [],
+			"location": "Kassel, Hesse",
+			"created_at": 1792875330
+		}
+	],
+	"links": {
+		"first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+		"last": null,
+		"prev": "https://www.arbeitnow.com/api/job-board-api?page=1",
+		"next": "https://www.arbeitnow.com/api/job-board-api?page=3"
+	},
+	"meta": {
+		"current_page": 2,
+		"per_page": 300
+	}
+}

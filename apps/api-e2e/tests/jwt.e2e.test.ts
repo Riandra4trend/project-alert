@@ -1,8 +1,14 @@
-import { spawn, type ChildProcess } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
 import { PERMISSION, ROLE } from "@app/permissions";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { BASE_URL } from "../support/client.ts";
+import {
+	API_SPAWN_TEST_TIMEOUT_MS,
+	apiLivenessWait,
+	apiSpawn,
+	processTreeKill,
+} from "../support/process-control.ts";
 import { apiEnv } from "../support/services.ts";
 import { SEED_CREDENTIALS, signIn } from "../support/sign-in.ts";
 
@@ -17,8 +23,6 @@ const SESSION_TOKEN_HEADER = "set-auth-token";
 const TOKEN_LIFETIME_SECONDS = 15 * 60;
 const TOKEN_SEPARATOR = ".";
 const TAMPERED_SIGNATURE = "AAAA";
-const POLL_MS = 300;
-const DEADLINE_MS = 20_000;
 const HTTP_OK = 200;
 const HTTP_UNAUTHORIZED = 401;
 const HTTP_NOT_FOUND = 404;
@@ -27,24 +31,6 @@ type TTokenBody = { token: string };
 
 let apiProcess: ChildProcess | undefined;
 let adminCookie = "";
-
-const waitForLiveness = async (): Promise<void> => {
-	const deadline = Date.now() + DEADLINE_MS;
-
-	while (Date.now() < deadline) {
-		const alive = await fetch(`${JWT_BASE_URL}${LIVENESS_PATH}`)
-			.then((response) => response.ok)
-			.catch(() => false);
-
-		if (alive) {
-			return;
-		}
-
-		await new Promise((resolve) => setTimeout(resolve, POLL_MS));
-	}
-
-	throw new Error(`api with JWT issuing never became live at ${JWT_BASE_URL}`);
-};
 
 const tokenFetch = async (): Promise<string> => {
 	const response = await fetch(`${JWT_BASE_URL}${TOKEN_PATH}`, {
@@ -60,32 +46,24 @@ const verify = (token: string): ReturnType<typeof jwtVerify> =>
 	jwtVerify(token, keySet, { issuer: JWT_BASE_URL, audience: JWT_BASE_URL });
 
 beforeAll(async (): Promise<void> => {
-	apiProcess = spawn(
-		"pnpm",
-		["--filter", "@app/api", "exec", "node", "src/main.ts"],
-		{
-			cwd: new URL("../../..", import.meta.url).pathname,
-			env: apiEnv({
-				PORT: String(JWT_PORT),
-				BETTER_AUTH_URL: JWT_BASE_URL,
-				AUTH_JWT_ENABLED: "true",
-			}),
-			stdio: "ignore",
-			detached: true,
-		},
+	apiProcess = apiSpawn(
+		apiEnv({
+			PORT: String(JWT_PORT),
+			BETTER_AUTH_URL: JWT_BASE_URL,
+			AUTH_JWT_ENABLED: "true",
+		}),
+		"ignore",
 	);
 
-	await waitForLiveness();
+	await apiLivenessWait(`${JWT_BASE_URL}${LIVENESS_PATH}`);
 	adminCookie = await signIn(SEED_CREDENTIALS.admin);
-});
+}, API_SPAWN_TEST_TIMEOUT_MS);
 
 afterAll((): void => {
 	const pid = apiProcess?.pid;
 
 	if (pid !== undefined) {
-		try {
-			process.kill(-pid);
-		} catch {}
+		processTreeKill(pid);
 	}
 });
 

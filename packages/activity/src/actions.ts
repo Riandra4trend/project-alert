@@ -5,6 +5,12 @@ export const ACTIVITY_RESOURCE_TYPE = {
 	ROLE: "role",
 	SESSION: "session",
 	NEWSLETTER_SUBSCRIBER: "newsletter_subscriber",
+	SOURCE: "source",
+	OPPORTUNITY: "opportunity",
+	NOTIFICATION: "notification",
+	PLAN: "plan",
+	SUBSCRIPTION: "subscription",
+	CAREER_PROFILE: "career_profile",
 } as const;
 
 export type TActivityResourceType =
@@ -39,6 +45,16 @@ export const ACTIVITY_ACTION = {
 	SESSION_FAIL: "session.fail",
 	SESSION_REVOKE: "session.revoke",
 	NEWSLETTER_SUBSCRIBER_DELETE: "newsletter_subscriber.delete",
+	SOURCE_UPDATE: "source.update",
+	SOURCE_RUN: "source.run",
+	OPPORTUNITY_MODERATE: "opportunity.moderate",
+	NOTIFICATION_RETRY: "notification.retry",
+	PLAN_UPDATE: "plan.update",
+	SUBSCRIPTION_TRIAL_START: "subscription.trial_start",
+	SUBSCRIPTION_ACTIVATE: "subscription.activate",
+	SUBSCRIPTION_CANCEL: "subscription.cancel",
+	SUBSCRIPTION_RESUME: "subscription.resume",
+	CAREER_PROFILE_UPDATE: "career_profile.update",
 } as const;
 
 export type TActivityAction =

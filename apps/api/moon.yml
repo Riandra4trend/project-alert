@@ -28,6 +28,7 @@ tasks:
   migrate:
     command: 'pnpm migrate'
     options:
+      cache: false
       runInCI: false
 
   arch:
@@ -69,6 +70,7 @@ tasks:
   db-push:
     command: 'pnpm db:push'
     options:
+      cache: false
       runInCI: false
 
   db-studio:
@@ -80,4 +82,23 @@ tasks:
   db-seed:
     command: 'pnpm db:seed'
     options:
+      cache: false
+      runInCI: false
+
+  demo-seed:
+    command: 'pnpm demo seed'
+    options:
+      cache: false
+      runInCI: false
+
+  demo-arrivals:
+    command: 'pnpm demo arrivals'
+    options:
+      cache: false
+      runInCI: false
+
+  demo-reset:
+    command: 'pnpm demo reset'
+    options:
+      cache: false
       runInCI: false

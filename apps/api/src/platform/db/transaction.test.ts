@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { TDb } from "#/platform/db/client.ts";
 import { DbService } from "#/platform/db/db-service.ts";
 import {
+	afterCommitDefer,
 	dbActive,
 	dbActiveProxy,
 	transactional,
@@ -99,6 +100,53 @@ describe("transactional", () => {
 		const fake = dbFake();
 
 		expect(dbActive(fake.db)).toBe(fake.db);
+	});
+
+	it("runs deferred work only once the transaction has committed", async (): Promise<void> => {
+		const fake = dbFake();
+		const seen: boolean[] = [];
+
+		const deferred = await Effect.runPromise(
+			transactional(
+				Effect.sync(() =>
+					afterCommitDefer(async (): Promise<void> => {
+						seen.push(fake.state.committed);
+					}),
+				),
+			).pipe(Effect.provide(layerFor(fake.db))),
+		);
+
+		expect(deferred).toBe(true);
+		expect(seen).toEqual([true]);
+	});
+
+	it("drops deferred work when the transaction rolls back", async (): Promise<void> => {
+		const fake = dbFake();
+		const seen: boolean[] = [];
+
+		await Effect.runPromise(
+			transactional(
+				Effect.sync(() =>
+					afterCommitDefer(async (): Promise<void> => {
+						seen.push(true);
+					}),
+				).pipe(
+					Effect.flatMap(() =>
+						Effect.fail(new ENotFound({ message: MESSAGE })),
+					),
+				),
+			).pipe(
+				Effect.provide(layerFor(fake.db)),
+				Effect.catch(() => Effect.succeed(undefined)),
+			),
+		);
+
+		expect(fake.state.rolledBack).toBe(true);
+		expect(seen).toEqual([]);
+	});
+
+	it("refuses to defer work when no transaction is open", (): void => {
+		expect(afterCommitDefer(async (): Promise<void> => undefined)).toBe(false);
 	});
 });
 

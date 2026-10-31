@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { A, D } from "@mobily/ts-belt";
 import { describe, expect, it } from "vitest";
 import { envSchema } from "#/platform/config/env-schema.ts";
 
-const EXAMPLE_PATH = new URL("../../../.env.example", import.meta.url).pathname;
+const EXAMPLE_PATH = fileURLToPath(
+	new URL("../../../.env.example", import.meta.url),
+);
 
 const exampleKeys = (): readonly string[] =>
 	A.filterMap(readFileSync(EXAMPLE_PATH, "utf8").split("\n"), (line) => {

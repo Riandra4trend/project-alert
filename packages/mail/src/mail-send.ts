@@ -11,6 +11,8 @@ export const MAIL_TEMPLATE = {
 	ACCOUNT_DEACTIVATED: "account-deactivated",
 	TWO_FACTOR_OFF: "two-factor-off",
 	EMAIL_CHANGED: "email-changed",
+	OPPORTUNITY_ALERT: "opportunity-alert",
+	OPPORTUNITY_DIGEST: "opportunity-digest",
 } as const;
 
 export type TMailTemplate = (typeof MAIL_TEMPLATE)[keyof typeof MAIL_TEMPLATE];
