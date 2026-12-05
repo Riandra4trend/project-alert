@@ -11,6 +11,7 @@ export const ACTIVITY_RESOURCE_TYPE = {
 	PLAN: "plan",
 	SUBSCRIPTION: "subscription",
 	CAREER_PROFILE: "career_profile",
+	ENTITY: "entity",
 } as const;
 
 export type TActivityResourceType =
@@ -55,6 +56,7 @@ export const ACTIVITY_ACTION = {
 	SUBSCRIPTION_CANCEL: "subscription.cancel",
 	SUBSCRIPTION_RESUME: "subscription.resume",
 	CAREER_PROFILE_UPDATE: "career_profile.update",
+	ENTITY_MODERATE: "entity.moderate",
 } as const;
 
 export type TActivityAction =

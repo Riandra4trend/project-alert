@@ -25,6 +25,8 @@ export const PERMISSION_LABEL = {
 	"notification:retry": "Retry failed alert deliveries",
 	"subscription:read": "View subscription and billing statistics",
 	"plan:update": "Edit plans, prices and entitlements",
+	"entity:read": "View collected businesses, documents and collection queries",
+	"entity:moderate": "Hide or unhide collected businesses and documents",
 } as const satisfies Record<TPermission, string>;
 
 export const ROLE_LABEL = {

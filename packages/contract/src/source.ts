@@ -1,4 +1,6 @@
 import {
+	collectionQueryListInputSchema,
+	collectionQueryListSchema,
 	sourceIdInputSchema,
 	sourceListSchema,
 	sourcePublicListSchema,
@@ -40,4 +42,11 @@ export const sourceContract = {
 		.route({ method: HTTP_METHOD.GET, path: ROUTE_PATH.ADMIN_SOURCE_RUNS })
 		.input(sourceRunListInputSchema)
 		.output(sourceRunListSchema),
+	queries: oc
+		.route({
+			method: HTTP_METHOD.GET,
+			path: ROUTE_PATH.ADMIN_COLLECTION_QUERIES,
+		})
+		.input(collectionQueryListInputSchema)
+		.output(collectionQueryListSchema),
 };

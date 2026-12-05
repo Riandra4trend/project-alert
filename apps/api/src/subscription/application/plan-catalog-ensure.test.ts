@@ -83,6 +83,9 @@ describe("PLAN_CATALOG", () => {
 					listingDelayHours: 24,
 					matchExplanations: false,
 					dailyAlertCap: 0,
+					discoverySearches: 2,
+					discoveryMonitoring: false,
+					discoveryResults: 50,
 				},
 			}),
 		);
@@ -114,6 +117,9 @@ describe("PLAN_CATALOG", () => {
 			listingDelayHours: 0,
 			matchExplanations: true,
 			dailyAlertCap: 50,
+			discoverySearches: 25,
+			discoveryMonitoring: true,
+			discoveryResults: 1_000,
 		});
 	});
 });

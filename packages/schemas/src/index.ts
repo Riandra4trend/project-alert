@@ -1,5 +1,7 @@
 export * from "./activity/index.ts";
 export * from "./auth/index.ts";
+export * from "./discovery/index.ts";
+export * from "./entity/index.ts";
 export * from "./health/index.ts";
 export * from "./matching/index.ts";
 export * from "./newsletter/index.ts";

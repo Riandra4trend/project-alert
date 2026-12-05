@@ -21,6 +21,9 @@ const FREE_ENTITLEMENTS: TEntitlements = {
 	listingDelayHours: 24,
 	matchExplanations: false,
 	dailyAlertCap: 0,
+	discoverySearches: 2,
+	discoveryMonitoring: false,
+	discoveryResults: 50,
 };
 
 const PRO_ENTITLEMENTS: TEntitlements = {
@@ -37,6 +40,9 @@ const PRO_ENTITLEMENTS: TEntitlements = {
 	listingDelayHours: 0,
 	matchExplanations: true,
 	dailyAlertCap: 50,
+	discoverySearches: 25,
+	discoveryMonitoring: true,
+	discoveryResults: 1_000,
 };
 
 export const PLAN_CATALOG: Readonly<Record<TPlanCode, TPlan>> = {

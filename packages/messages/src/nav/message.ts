@@ -25,4 +25,8 @@ export const NAV_MESSAGE = {
 	SUBSCRIBERS: "Subscribers",
 	ACCOUNT: "Account",
 	SIGN_OUT: "Sign out",
+	FINDER: "Opportunity Finder",
+	PIPELINE: "Pipeline",
+	ENTITIES: "Businesses and documents",
+	COLLECTION_QUERIES: "Collection queries",
 } as const;

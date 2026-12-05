@@ -53,6 +53,9 @@ const grantOf = (userId: string, alerts: boolean): TEntitlementGrant => ({
 		listingDelayHours: 0,
 		matchExplanations: alerts,
 		dailyAlertCap: 0,
+		discoverySearches: 0,
+		discoveryMonitoring: alerts,
+		discoveryResults: 0,
 	},
 });
 

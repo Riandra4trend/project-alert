@@ -66,6 +66,11 @@ export const productEnvShape = {
 		blankAsUndefined,
 		z.string().min(1).optional(),
 	),
+	PLACES_API_KEY: z.preprocess(blankAsUndefined, z.string().min(1).optional()),
+	WEB_SEARCH_API_KEY: z.preprocess(
+		blankAsUndefined,
+		z.string().min(1).optional(),
+	),
 };
 
 type TProductEnv = {

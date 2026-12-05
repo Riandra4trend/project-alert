@@ -29,6 +29,7 @@ import {
 	uniqueIndex,
 	uuid,
 } from "drizzle-orm/pg-core";
+import { entity } from "./entity.ts";
 import { source } from "./source.ts";
 
 const tsvector = customType<{ data: string }>({
@@ -119,6 +120,11 @@ export const opportunity = pgTable(
 			{ onDelete: "set null" },
 		),
 		hiddenAt: timestamp("hidden_at", TZ),
+		organizationEntityId: uuid("organization_entity_id").references(
+			() => entity.id,
+			{ onDelete: "set null" },
+		),
+		organizationLinkedAt: timestamp("organization_linked_at", TZ),
 		matchStatus: text("match_status")
 			.$type<TMatchStatus>()
 			.notNull()
@@ -142,6 +148,9 @@ export const opportunity = pgTable(
 		index("opportunity_dedupe_key_idx").on(table.dedupeKey),
 		index("opportunity_duplicate_of_idx").on(table.duplicateOfId),
 		index("opportunity_match_status_idx").on(table.matchStatus),
+		index("opportunity_organization_entity_id_idx").on(
+			table.organizationEntityId,
+		),
 		index("opportunity_skills_idx").using("gin", table.skills),
 		index("opportunity_search_idx").using("gin", table.searchVector),
 	],

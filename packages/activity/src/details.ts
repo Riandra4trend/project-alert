@@ -23,6 +23,8 @@ export const ACTIVITY_DETAIL = {
 	PREVIOUS_STATUS: "previousStatus",
 	PLAN: "plan",
 	ACTION: "action",
+	ENTITY_ID: "entityId",
+	MODERATION: "moderation",
 } as const;
 
 export type TActivityDetail =

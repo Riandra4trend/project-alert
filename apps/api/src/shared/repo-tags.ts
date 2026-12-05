@@ -31,4 +31,12 @@ export const REPO_TAG = {
 	NOTIFICATION_PREFERENCE: "app/NotificationPreferenceRepo",
 	NOTIFICATION_SCHEDULER: "app/NotificationScheduler",
 	NOTIFICATION_SENDER: "app/NotificationSender",
+	ENTITY_INGEST: "app/EntityIngest",
+	ENTITY_REPO: "app/EntityRepo",
+	POSTING_LINK: "app/PostingLinkRepo",
+	COLLECTION_QUERY: "app/CollectionQueryRepo",
+	DISCOVERY_SEARCH: "app/DiscoverySearchRepo",
+	DISCOVERY_RESULT: "app/DiscoveryResultRepo",
+	DISCOVERY_CANDIDATES: "app/DiscoveryCandidateRepo",
+	DIGEST_MAILER: "app/DigestMailer",
 } as const;

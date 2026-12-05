@@ -24,6 +24,9 @@ export const entitlementsSchema = z.object({
 	listingDelayHours: z.number().int().min(0),
 	matchExplanations: z.boolean(),
 	dailyAlertCap: z.number().int().min(0),
+	discoverySearches: z.number().int().min(0),
+	discoveryMonitoring: z.boolean(),
+	discoveryResults: z.number().int().min(0),
 });
 export type TEntitlements = z.infer<typeof entitlementsSchema>;
 

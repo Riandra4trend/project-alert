@@ -10,6 +10,11 @@ import {
 	sourceHealthSchema,
 	sourceStatusSchema,
 } from "./source-enums.ts";
+import {
+	sourceCapabilitiesSchema,
+	sourceEditableSettingSchema,
+	sourceSettingsSchema,
+} from "./source-capabilities.ts";
 
 const dateTimeSchema = z.iso.datetime();
 
@@ -51,6 +56,7 @@ export const sourcePublicSchema = z.object({
 	opportunityTypes: z.array(opportunityTypeSchema),
 	websiteUrl: z.url(),
 	attribution: z.string().nullable(),
+	capabilities: sourceCapabilitiesSchema,
 });
 export type TSourcePublic = z.infer<typeof sourcePublicSchema>;
 
@@ -78,6 +84,8 @@ export const sourceSchema = sourcePublicSchema.extend({
 	lastError: z.string().nullable(),
 	nextRunAt: dateTimeSchema.nullable(),
 	opportunityCount: z.number().int(),
+	entityCount: z.number().int(),
+	editableSettings: z.array(sourceEditableSettingSchema),
 	runs7d: z.number().int(),
 	successRate7d: z.number().min(0).max(1).nullable(),
 	updatedAt: dateTimeSchema,
@@ -130,6 +138,7 @@ export const sourceUpdateInputSchema = z.object({
 		.min(1)
 		.max(SOURCE_LIMIT.FAILURE_THRESHOLD_MAX)
 		.optional(),
+	settings: sourceSettingsSchema.optional(),
 });
 export type TSourceUpdateInput = z.infer<typeof sourceUpdateInputSchema>;
 

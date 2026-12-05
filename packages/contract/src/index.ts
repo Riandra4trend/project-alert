@@ -1,5 +1,7 @@
 import type { ContractRouterClient } from "@orpc/contract";
 import { activityContract } from "./activity.ts";
+import { discoveryContract } from "./discovery.ts";
+import { entityContract } from "./entity.ts";
 import { healthContract } from "./health.ts";
 import { matchContract } from "./match.ts";
 import { meContract } from "./me.ts";
@@ -39,6 +41,8 @@ export const appContract = {
 	subscription: subscriptionContract,
 	match: matchContract,
 	notification: notificationContract,
+	discovery: discoveryContract,
+	entity: entityContract,
 };
 
 export type TAppContract = typeof appContract;

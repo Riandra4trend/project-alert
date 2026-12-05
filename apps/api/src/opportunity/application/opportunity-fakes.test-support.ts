@@ -37,6 +37,9 @@ export const FREE_ENTITLEMENTS: TEntitlements = {
 	listingDelayHours: 24,
 	matchExplanations: false,
 	dailyAlertCap: 0,
+	discoverySearches: 2,
+	discoveryMonitoring: false,
+	discoveryResults: 50,
 };
 
 export const grantOf = (

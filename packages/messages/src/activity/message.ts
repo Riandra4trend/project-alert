@@ -59,6 +59,7 @@ export const ACTIVITY_ACTION_LABEL = {
 	[ACTIVITY_ACTION.SUBSCRIPTION_CANCEL]: "Subscription canceled",
 	[ACTIVITY_ACTION.SUBSCRIPTION_RESUME]: "Subscription resumed",
 	[ACTIVITY_ACTION.CAREER_PROFILE_UPDATE]: "Career profile updated",
+	[ACTIVITY_ACTION.ENTITY_MODERATE]: "Business or document moderated",
 } as const satisfies Record<TActivityAction, string>;
 
 export const ACTIVITY_DETAIL_LABEL = {
@@ -79,6 +80,8 @@ export const ACTIVITY_DETAIL_LABEL = {
 	[ACTIVITY_DETAIL.PREVIOUS_STATUS]: "Previous status",
 	[ACTIVITY_DETAIL.PLAN]: "Plan",
 	[ACTIVITY_DETAIL.ACTION]: "Action",
+	[ACTIVITY_DETAIL.ENTITY_ID]: "Record",
+	[ACTIVITY_DETAIL.MODERATION]: "Moderation",
 } as const;
 
 export const ACTIVITY_ENTITY_LABEL = {
@@ -94,4 +97,5 @@ export const ACTIVITY_ENTITY_LABEL = {
 	[ACTIVITY_RESOURCE_TYPE.PLAN]: "Plan",
 	[ACTIVITY_RESOURCE_TYPE.SUBSCRIPTION]: "Subscription",
 	[ACTIVITY_RESOURCE_TYPE.CAREER_PROFILE]: "Career profile",
+	[ACTIVITY_RESOURCE_TYPE.ENTITY]: "Business or document",
 } as const satisfies Record<TActivityResourceType, string>;

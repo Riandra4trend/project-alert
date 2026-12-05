@@ -37,6 +37,9 @@ const PAID: TEntitlements = {
 	listingDelayHours: 0,
 	matchExplanations: true,
 	dailyAlertCap: 0,
+	discoverySearches: 25,
+	discoveryMonitoring: true,
+	discoveryResults: 1_000,
 };
 
 export const grantOf = (

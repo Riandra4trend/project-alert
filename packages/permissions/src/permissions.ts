@@ -25,6 +25,8 @@ export const PERMISSION = {
 	NOTIFICATION_RETRY: "notification:retry",
 	SUBSCRIPTION_READ: "subscription:read",
 	PLAN_UPDATE: "plan:update",
+	ENTITY_READ: "entity:read",
+	ENTITY_MODERATE: "entity:moderate",
 } as const;
 
 export type TPermission = (typeof PERMISSION)[keyof typeof PERMISSION];

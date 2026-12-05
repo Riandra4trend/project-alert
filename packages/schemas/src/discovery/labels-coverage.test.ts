@@ -1,0 +1,113 @@
+import {
+	ATS_PROVIDER_LABEL,
+	BUSINESS_CATEGORY_LABEL,
+	COLLECTION_MODE_LABEL,
+	DOCUMENT_TYPE_LABEL,
+	ENTITY_KIND_LABEL,
+	ENTITY_MODERATION_LABEL,
+	IDENTIFIER_SCHEME_LABEL,
+	INTERPRET_ENGINE_LABEL,
+	MONITOR_FREQUENCY_LABEL,
+	NEXT_ACTION_DETAIL,
+	NEXT_ACTION_LABEL,
+	PLAYBOOK_DESCRIPTION,
+	PLAYBOOK_LABEL,
+	QUERY_PARAM_LABEL,
+	REASON_KIND_LABEL,
+	RESULT_SORT_LABEL,
+	RESULT_STATUS_LABEL,
+	RESULT_TIER_LABEL,
+	SEARCH_STATE_LABEL,
+	SEARCH_STATUS_LABEL,
+	SIGNAL_LABEL,
+	SIGNAL_MODE_LABEL,
+	SIGNAL_OPERATOR_LABEL,
+	SOURCE_SETTING_KIND_LABEL,
+	SUBJECT_KIND_LABEL,
+	UNDERSTOOD_KIND_LABEL,
+	WEBSITE_PLATFORM_LABEL,
+	WEBSITE_STATUS_LABEL,
+} from "@app/messages";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import {
+	ATS_PROVIDER,
+	ENTITY_KIND,
+	ENTITY_MODERATION,
+	IDENTIFIER_SCHEME,
+	SUBJECT_KIND,
+} from "../entity/entity-enums.ts";
+import {
+	DOCUMENT_TYPE,
+	SIGNAL,
+	WEBSITE_PLATFORM,
+	WEBSITE_STATUS,
+} from "../entity/signals.ts";
+import {
+	COLLECTION_MODE,
+	QUERY_PARAM,
+	SOURCE_SETTING_KIND,
+} from "../source/source-enums.ts";
+import { BUSINESS_CATEGORY } from "../taxonomy/business-categories.ts";
+import {
+	INTERPRET_ENGINE,
+	MONITOR_FREQUENCY,
+	NEXT_ACTION,
+	PLAYBOOK,
+	REASON_KIND,
+	RESULT_SORT,
+	RESULT_STATUS,
+	RESULT_TIER,
+	SEARCH_STATE,
+	SEARCH_STATUS,
+	SIGNAL_MODE,
+	SIGNAL_OPERATOR,
+	UNDERSTOOD_KIND,
+} from "./discovery-enums.ts";
+
+type TValues<TEnum> = TEnum[keyof TEnum];
+type TLabelPair = readonly [z.ZodType, Readonly<Record<string, string>>];
+
+const labelled = <TEnum extends Readonly<Record<string, string>>>(
+	values: TEnum,
+	labels: Readonly<Record<TValues<TEnum>, string>>,
+): TLabelPair => [z.record(z.enum(values), z.string().min(1)), labels];
+
+const PAIRS: readonly TLabelPair[] = [
+	labelled(BUSINESS_CATEGORY, BUSINESS_CATEGORY_LABEL),
+	labelled(ENTITY_KIND, ENTITY_KIND_LABEL),
+	labelled(SUBJECT_KIND, SUBJECT_KIND_LABEL),
+	labelled(IDENTIFIER_SCHEME, IDENTIFIER_SCHEME_LABEL),
+	labelled(ATS_PROVIDER, ATS_PROVIDER_LABEL),
+	labelled(ENTITY_MODERATION, ENTITY_MODERATION_LABEL),
+	labelled(SIGNAL, SIGNAL_LABEL),
+	labelled(WEBSITE_STATUS, WEBSITE_STATUS_LABEL),
+	labelled(WEBSITE_PLATFORM, WEBSITE_PLATFORM_LABEL),
+	labelled(DOCUMENT_TYPE, DOCUMENT_TYPE_LABEL),
+	labelled(COLLECTION_MODE, COLLECTION_MODE_LABEL),
+	labelled(QUERY_PARAM, QUERY_PARAM_LABEL),
+	labelled(SOURCE_SETTING_KIND, SOURCE_SETTING_KIND_LABEL),
+	labelled(PLAYBOOK, PLAYBOOK_LABEL),
+	labelled(PLAYBOOK, PLAYBOOK_DESCRIPTION),
+	labelled(MONITOR_FREQUENCY, MONITOR_FREQUENCY_LABEL),
+	labelled(SEARCH_STATUS, SEARCH_STATUS_LABEL),
+	labelled(SEARCH_STATE, SEARCH_STATE_LABEL),
+	labelled(RESULT_STATUS, RESULT_STATUS_LABEL),
+	labelled(RESULT_TIER, RESULT_TIER_LABEL),
+	labelled(REASON_KIND, REASON_KIND_LABEL),
+	labelled(NEXT_ACTION, NEXT_ACTION_LABEL),
+	labelled(NEXT_ACTION, NEXT_ACTION_DETAIL),
+	labelled(SIGNAL_OPERATOR, SIGNAL_OPERATOR_LABEL),
+	labelled(SIGNAL_MODE, SIGNAL_MODE_LABEL),
+	labelled(UNDERSTOOD_KIND, UNDERSTOOD_KIND_LABEL),
+	labelled(INTERPRET_ENGINE, INTERPRET_ENGINE_LABEL),
+	labelled(RESULT_SORT, RESULT_SORT_LABEL),
+];
+
+describe("discovery labels", () => {
+	it("label exactly the values of every discovery vocabulary", (): void => {
+		for (const [schema, labels] of PAIRS) {
+			expect(schema.safeParse(labels).success).toBe(true);
+		}
+	});
+});

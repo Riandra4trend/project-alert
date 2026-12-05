@@ -8,6 +8,7 @@ import {
 	jsonObjectParse,
 	stringListParse,
 } from "#/platform/config/env-parsers.ts";
+import { llmEnvShape } from "#/platform/config/llm-env-rules.ts";
 import {
 	productEnvRefine,
 	productEnvShape,
@@ -77,6 +78,7 @@ export const envSchema = z
 		RABBITMQ_URL: z.string().min(1),
 		...storageEnvShape,
 		...productEnvShape,
+		...llmEnvShape,
 		SMTP_URL: z.string().min(1).default("smtp://localhost:1025"),
 		MAIL_FROM: z
 			.string()

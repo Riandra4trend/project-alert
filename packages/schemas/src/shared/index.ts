@@ -3,3 +3,4 @@ export * from "./date-range.ts";
 export * from "./pagination.ts";
 export * from "./search.ts";
 export * from "./sort.ts";
+export * from "./geo-scope.ts";

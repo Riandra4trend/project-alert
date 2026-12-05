@@ -1,11 +1,14 @@
 import {
+	COLLECTION_MODE,
 	RUN_STATUS,
 	SOURCE_STATUS,
+	SUBJECT_KIND,
 	type TAccessMethod,
 	type TOpportunityType,
 	type TRunErrorKind,
 	type TRunStatus,
 	type TRunTrigger,
+	type TSourceCapabilities,
 	type TSourceCategory,
 	type TSourceStatus,
 } from "@app/schemas";
@@ -30,6 +33,14 @@ export const SOURCE_DEFAULT = {
 	TIMEOUT_MS: 20_000,
 	FAILURE_THRESHOLD: 5,
 } as const;
+
+export const SOURCE_DEFAULT_CAPABILITIES: TSourceCapabilities = {
+	mode: COLLECTION_MODE.SCHEDULE,
+	produces: [SUBJECT_KIND.POSTING],
+	queryParams: [],
+	freshnessHours: 24,
+	retentionDays: null,
+};
 
 const EMPTY_TEXT_ARRAY = sql`'{}'::text[]`;
 const EMPTY_JSON = sql`'{}'::jsonb`;
@@ -79,6 +90,10 @@ export const source = pgTable(
 			.$type<Record<string, unknown>>()
 			.notNull()
 			.default(EMPTY_JSON),
+		capabilities: jsonb("capabilities")
+			.$type<TSourceCapabilities>()
+			.notNull()
+			.default(SOURCE_DEFAULT_CAPABILITIES),
 		consecutiveFailures: integer("consecutive_failures").notNull().default(0),
 		lastRunAt: timestamp("last_run_at", { withTimezone: true }),
 		lastSuccessAt: timestamp("last_success_at", { withTimezone: true }),

@@ -7,4 +7,5 @@ export const SERVICE_TAG = {
 	STORAGE: "app/StorageService",
 	AUTH: "app/AuthService",
 	HEALTH_PROBE: "app/HealthProbe",
+	LLM: "app/LlmService",
 } as const;
