@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"@app/schemas": "workspace:*",
-		"@orpc/contract": "^1.15.7",
+		"@orpc/contract": "^1.17.4",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
